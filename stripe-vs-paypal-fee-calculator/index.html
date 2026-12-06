@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stripe vs. PayPal Fee Calculator (2026 Rates &amp; Net Payout) | RHTKSW Tools</title>
+  <meta name="description" content="Compare Stripe vs PayPal merchant processing fees side by side for 2026 domestic, international, and currency conversion transactions, plus reverse invoice calculation." />
+  <link rel="canonical" href="https://rhtksw.com/stripe-vs-paypal-fee-calculator/" />
+  <style>
+:root {
+  --bg-page: #f5f7fb;
+  --bg-card: #ffffff;
+  --bg-subtle: #f8fafc;
+  --text-main: #0f172a;
+  --text-muted: #475569;
+  --text-light: #64748b;
+  --border-color: #e2e8f0;
+  --primary: #0f172a;
+  --accent: #0284c7;
+  --accent-soft: #e0f2fe;
+  --success: #059669;
+  --success-bg: #ecfdf5;
+  --warning: #d97706;
+  --warning-bg: #fffbeb;
+  --danger: #dc2626;
+  --danger-bg: #fef2f2;
+  --radius-lg: 14px;
+  --radius-md: 10px;
+  --radius-sm: 8px;
+  --shadow-card: 0 4px 20px rgba(15, 23, 42, 0.05);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+.container { max-width: 1120px; margin: 0 auto; padding: 20px 16px 64px; }
+.topbar {
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+  padding-bottom: 16px; margin-bottom: 24px; border-bottom: 1px solid var(--border-color);
+}
+.brand { font-weight: 800; font-size: 18px; letter-spacing: -0.02em; color: var(--primary); text-decoration: none; }
+.brand span { color: var(--accent); }
+.nav-links { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+.nav-links a { font-size: 13.5px; font-weight: 600; color: var(--text-muted); text-decoration: none; padding: 5px 8px; border-radius: 6px; }
+.nav-links a:hover, .nav-links a.active { color: var(--accent); background: var(--accent-soft); }
+.badge-update { font-size: 12px; font-weight: 600; color: var(--accent); background: var(--accent-soft); padding: 4px 10px; border-radius: 999px; }
+.hero { margin-bottom: 24px; }
+.hero h1 { font-size: clamp(24px, 3.6vw, 34px); line-height: 1.22; letter-spacing: -0.025em; margin-bottom: 10px; color: var(--primary); }
+.hero p { color: var(--text-muted); font-size: 15px; max-width: 800px; }
+.calc-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 22px; align-items: start; }
+@media (max-width: 900px) { .calc-grid { grid-template-columns: 1fr; } }
+.card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 22px; box-shadow: var(--shadow-card); }
+.card-title { font-size: 16px; font-weight: 700; margin-bottom: 16px; color: var(--primary); display: flex; justify-content: space-between; align-items: center; }
+.region-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: var(--bg-subtle); padding: 5px; border-radius: var(--radius-md); border: 1px solid var(--border-color); margin-bottom: 18px; }
+.region-btn { border: none; background: transparent; padding: 9px 12px; border-radius: var(--radius-sm); font-size: 13px; font-weight: 600; color: var(--text-muted); cursor: pointer; transition: all 0.15s ease; }
+.region-btn.active { background: var(--bg-card); color: var(--primary); box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08); }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 600px) { .form-grid { grid-template-columns: 1fr; } }
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+.form-group.full-width { grid-column: 1 / -1; }
+label { font-size: 13px; font-weight: 600; color: var(--text-main); }
+.hint { font-size: 11.5px; color: var(--text-light); }
+.input-wrap { position: relative; display: flex; align-items: center; }
+.prefix, .suffix { position: absolute; font-size: 13px; font-weight: 600; color: var(--text-light); pointer-events: none; }
+.prefix { left: 12px; }
+.suffix { right: 12px; }
+input[type="number"], select {
+  width: 100%; height: 40px; border: 1px solid var(--border-color); border-radius: var(--radius-sm);
+  background: var(--bg-card); color: var(--text-main); font-size: 14px; font-weight: 600; padding: 0 12px; outline: none;
+}
+.has-prefix input { padding-left: 26px; }
+.has-suffix input { padding-right: 28px; }
+input[type="number"]:focus, select:focus { border-color: var(--accent); }
+.presets { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 2px; }
+.preset-btn { font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 6px; border: 1px solid var(--border-color); background: var(--bg-subtle); color: var(--text-muted); cursor: pointer; }
+.preset-btn:hover, .preset-btn.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+.kpi-box { border-radius: var(--radius-md); padding: 18px; border: 1px solid var(--border-color); background: var(--bg-subtle); }
+.kpi-label { font-size: 12.5px; font-weight: 600; color: var(--text-muted); margin-bottom: 4px; }
+.kpi-value { font-size: 32px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; }
+.kpi-sub { margin-top: 8px; display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+.status-good { background: var(--success-bg); color: var(--success); }
+.status-warn { background: var(--warning-bg); color: var(--warning); }
+.status-bad { background: var(--danger-bg); color: var(--danger); }
+.metrics-mini { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+.mini-card { background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 12px; }
+.mini-card .m-label { font-size: 11.5px; color: var(--text-light); margin-bottom: 2px; }
+.mini-card .m-val { font-size: 16px; font-weight: 700; color: var(--primary); }
+.breakdown-list { border-top: 1px solid var(--border-color); padding-top: 12px; margin-top: 14px; display: flex; flex-direction: column; gap: 8px; font-size: 13.5px; }
+.breakdown-row { display: flex; justify-content: space-between; color: var(--text-muted); }
+.breakdown-row strong { color: var(--text-main); }
+.breakdown-row.total { border-top: 1px dashed var(--border-color); padding-top: 10px; margin-top: 2px; font-weight: 700; color: var(--primary); }
+.ad-slot-wrapper { margin: 26px 0; padding: 14px; background: var(--bg-card); border: 1px dashed #cbd5e1; border-radius: var(--radius-md); text-align: center; }
+.ad-label { display: block; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-light); margin-bottom: 8px; }
+.ad-placeholder-box { min-height: 90px; display: flex; align-items: center; justify-content: center; background: #f1f5f9; border-radius: 6px; color: var(--text-light); font-size: 12.5px; }
+.content-section { margin-top: 24px; display: grid; gap: 20px; }
+.content-section h2 { font-size: 20px; color: var(--primary); margin-bottom: 10px; }
+.content-section h3 { font-size: 16px; color: var(--primary); margin: 14px 0 6px; }
+.content-section p { color: var(--text-muted); font-size: 14.5px; margin-bottom: 10px; }
+.example-box { background: var(--bg-subtle); border-left: 4px solid var(--accent); padding: 14px 16px; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; margin: 12px 0; font-size: 14px; color: var(--text-main); }
+.faq-item { border-bottom: 1px solid var(--border-color); padding: 14px 0; }
+.faq-item:last-child { border-bottom: none; }
+.faq-q { font-weight: 700; font-size: 15px; color: var(--primary); margin-bottom: 6px; }
+.faq-a { font-size: 14px; color: var(--text-muted); }
+.related-tools { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; margin-top: 24px; }
+.tool-card-link { display: block; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 16px; text-decoration: none; color: inherit; transition: border-color 0.15s ease, transform 0.15s ease; }
+.tool-card-link:hover { border-color: var(--accent); transform: translateY(-2px); }
+.tool-card-link h3 { font-size: 15.5px; color: var(--primary); margin-bottom: 6px; }
+.tool-card-link p { font-size: 13px; color: var(--text-muted); }
+.site-footer { margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--border-color); text-align: center; font-size: 12.5px; color: var(--text-light); }
+.footer-links { display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; margin-bottom: 10px; }
+.footer-links a { color: var(--text-muted); text-decoration: none; font-weight: 600; }
+.footer-links a:hover { color: var(--accent); }
+.compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 720px) { .compare-grid { grid-template-columns: 1fr; } }
+.winner-banner { background: var(--success-bg); border: 1px solid #a7f3d0; color: var(--success); padding: 12px 16px; border-radius: var(--radius-md); font-weight: 700; font-size: 14px; margin-bottom: 16px; }
+.toggle-row { display: flex; align-items: center; justify-content: space-between; background: var(--bg-subtle); padding: 10px 12px; border-radius: var(--radius-sm); border: 1px solid var(--border-color); }
+</style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Which has lower fees in 2026: Stripe or PayPal?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "For standard US domestic online transactions, Stripe charges 2.9% + $0.30 while standard PayPal Checkout / commercial payments typically charge 3.49% + $0.49 (or 2.99% + $0.49 for standard credit/debit card processing), making Stripe cheaper on most standard transactions."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do you calculate how much to invoice so you receive an exact net amount?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Use the reverse fee formula: Gross Invoice Amount = (Desired Net Payout + Fixed Fee) divided by (1 minus Percentage Fee Rate)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What extra fees apply to international cards and currency conversion?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Both Stripe and PayPal add cross-border surcharges (typically around 1.5%) for international cards and an additional currency conversion spread (often 1% to 3%+) if funds are converted."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="container">
+    
+    <header class="topbar">
+      <a class="brand" href="/">RHTKSW<span>Tools</span></a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="/">All Tools</a>
+        <a href="/tiktok-shop-fee-calculator/">TikTok Shop</a>
+        <a href="/shopify-profit-margin-calculator/">Shopify Margin</a>
+        <a href="/stripe-vs-paypal-fee-calculator/" class="active">Stripe vs PayPal</a>
+      </nav>
+    </header>
+    
+    <section class="hero">
+      <h1>Stripe vs. PayPal Fee Calculator (2026 Processing Rates)</h1>
+      <p>Compare Stripe and PayPal fees side by side, check exact net payouts, and calculate how much to bill clients to cover processing fees.</p>
+    </section>
+
+    <div class="card" style="margin-bottom: 22px;">
+      <div class="card-title"><span>Transaction Settings</span></div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="txAmount">Transaction Amount ($)</label>
+          <div class="input-wrap has-prefix">
+            <span class="prefix">$</span>
+            <input type="number" id="txAmount" value="100.00" min="0" step="0.01" oninput="calcCompare()" />
+          </div>
+          <div class="presets">
+            <button type="button" class="preset-btn" onclick="setAmt(25)">$25</button>
+            <button type="button" class="preset-btn" onclick="setAmt(100)">$100</button>
+            <button type="button" class="preset-btn" onclick="setAmt(500)">$500</button>
+            <button type="button" class="preset-btn" onclick="setAmt(2500)">$2,500</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="txScenario">Transaction Type Preset</label>
+          <select id="txScenario" onchange="applyScenario()">
+            <option value="domestic" selected>US Domestic Online (Stripe 2.9%+$0.30 vs PayPal 3.49%+$0.49)</option>
+            <option value="paypalCard">US Domestic Card Only (Stripe 2.9%+$0.30 vs PayPal Card 2.99%+$0.49)</option>
+            <option value="intl">International Card (+1.5% Cross-Border Fee)</option>
+            <option value="intlFx">International + Currency Conversion (+1.5% + 2.0% FX)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Stripe Rate (% + $ Fixed)</label>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <div class="input-wrap has-suffix">
+              <input type="number" id="stripePct" value="2.90" min="0" step="0.01" oninput="calcCompare()" />
+              <span class="suffix">%</span>
+            </div>
+            <div class="input-wrap has-prefix">
+              <span class="prefix">$</span>
+              <input type="number" id="stripeFix" value="0.30" min="0" step="0.01" oninput="calcCompare()" />
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>PayPal Rate (% + $ Fixed)</label>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <div class="input-wrap has-suffix">
+              <input type="number" id="paypalPct" value="3.49" min="0" step="0.01" oninput="calcCompare()" />
+              <span class="suffix">%</span>
+            </div>
+            <div class="input-wrap has-prefix">
+              <span class="prefix">$</span>
+              <input type="number" id="paypalFix" value="0.49" min="0" step="0.01" oninput="calcCompare()" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="winner-banner" id="winnerBanner">Stripe saves $0.78 on this transaction ($780.00 per 1,000 orders).</div>
+
+    <div class="compare-grid">
+      <div class="card">
+        <div class="card-title"><span>Stripe Payout Breakdown</span><span class="badge-update">Stripe</span></div>
+        <div class="kpi-box">
+          <div class="kpi-label">Net Payout You Receive</div>
+          <div class="kpi-value" id="stNet" style="color:var(--primary);">$96.80</div>
+          <div class="kpi-sub status-good" id="stEff">Effective Rate: 3.20%</div>
+        </div>
+        <div class="breakdown-list">
+          <div class="breakdown-row"><span>Stripe Processing Fee</span><strong id="stFee">$3.20</strong></div>
+          <div class="breakdown-row"><span>Ask Client For (to net $<span class="targetNetLabel">100.00</span>)</span><strong id="stAsk">$103.30</strong></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>PayPal Payout Breakdown</span><span class="badge-update">PayPal</span></div>
+        <div class="kpi-box">
+          <div class="kpi-label">Net Payout You Receive</div>
+          <div class="kpi-value" id="ppNet" style="color:var(--primary);">$96.02</div>
+          <div class="kpi-sub status-warn" id="ppEff">Effective Rate: 3.98%</div>
+        </div>
+        <div class="breakdown-list">
+          <div class="breakdown-row"><span>PayPal Processing Fee</span><strong id="ppFee">$3.98</strong></div>
+          <div class="breakdown-row"><span>Ask Client For (to net $<span class="targetNetLabel">100.00</span>)</span><strong id="ppAsk">$104.12</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ad-slot-wrapper" aria-label="Advertisement">
+      <span class="ad-label">Sponsored</span>
+      <div class="ad-placeholder-box">AdSense Responsive / 728x90 Banner Slot</div>
+    </div>
+
+    <section class="card content-section">
+      <div>
+        <h2>Stripe vs. PayPal Fee Formula &amp; Reverse Billing</h2>
+        <p>Payment processors combine a percentage rate with a fixed per-transaction cents charge. On smaller average order values, the fixed fee ($0.30 vs. $0.49) noticeably increases your effective fee percentage.</p>
+        <div class="example-box">
+          <strong>Processing Fee</strong> = (Amount &times; Percentage Rate) + Fixed Fee<br />
+          <strong>Reverse Gross Invoice</strong> = (Desired Net Amount + Fixed Fee) &divide; (1 &minus; Percentage Rate)
+        </div>
+      </div>
+      <div>
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item">
+          <div class="faq-q">Which has lower fees in 2026: Stripe or PayPal?</div>
+          <div class="faq-a">For standard US domestic online transactions, Stripe charges 2.9% + $0.30 while standard PayPal Checkout / commercial payments typically charge 3.49% + $0.49, making Stripe cheaper per transaction.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">How do you calculate how much to invoice so you receive an exact net amount?</div>
+          <div class="faq-a">Add the fixed fee to your desired net payout and divide by (1 minus the percentage fee rate). Both reverse invoice figures are shown automatically above.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">What extra fees apply to international cards and currency conversion?</div>
+          <div class="faq-a">International cards typically add ~1.5% cross-border fee, and currency conversion adds an additional 1% to 3%+ FX spread depending on processor and region.</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="related-tools">
+      <a class="tool-card-link" href="/tiktok-shop-fee-calculator/">
+        <h3>TikTok Shop Fee &amp; Profit Calculator &rarr;</h3>
+        <p>Calculate 2026 US &amp; UK TikTok Shop seller fees and net margins.</p>
+      </a>
+      <a class="tool-card-link" href="/shopify-profit-margin-calculator/">
+        <h3>Shopify Profit Margin Calculator &rarr;</h3>
+        <p>Model Shopify plan fees, ad spend, and Break-Even ROAS.</p>
+      </a>
+    </div>
+    
+    <footer class="site-footer">
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/tiktok-shop-fee-calculator/">TikTok Shop Calculator</a>
+        <a href="/shopify-profit-margin-calculator/">Shopify Margin Calculator</a>
+        <a href="/stripe-vs-paypal-fee-calculator/">Stripe vs PayPal Calculator</a>
+        <a href="/privacy-policy/">Privacy Policy</a>
+        <a href="/disclaimer/">Disclaimer</a>
+      </div>
+      <p>&copy; 2026 RHTKSW Tools. Free ecommerce fee &amp; margin calculators for planning purposes only.</p>
+    </footer>
+
+  </div>
+
+  <script>
+    function setAmt(v) {
+      document.getElementById("txAmount").value = v.toFixed(2);
+      calcCompare();
+    }
+    function applyScenario() {
+      const s = document.getElementById("txScenario").value;
+      if (s === "domestic") {
+        document.getElementById("stripePct").value = "2.90"; document.getElementById("stripeFix").value = "0.30";
+        document.getElementById("paypalPct").value = "3.49"; document.getElementById("paypalFix").value = "0.49";
+      } else if (s === "paypalCard") {
+        document.getElementById("stripePct").value = "2.90"; document.getElementById("stripeFix").value = "0.30";
+        document.getElementById("paypalPct").value = "2.99"; document.getElementById("paypalFix").value = "0.49";
+      } else if (s === "intl") {
+        document.getElementById("stripePct").value = "4.40"; document.getElementById("stripeFix").value = "0.30";
+        document.getElementById("paypalPct").value = "4.99"; document.getElementById("paypalFix").value = "0.49";
+      } else if (s === "intlFx") {
+        document.getElementById("stripePct").value = "6.40"; document.getElementById("stripeFix").value = "0.30";
+        document.getElementById("paypalPct").value = "6.99"; document.getElementById("paypalFix").value = "0.49";
+      }
+      calcCompare();
+    }
+    function calcCompare() {
+      const amt = Math.max(0, parseFloat(document.getElementById("txAmount").value) || 0);
+      const sPct = Math.max(0, parseFloat(document.getElementById("stripePct").value) || 0) / 100;
+      const sFix = Math.max(0, parseFloat(document.getElementById("stripeFix").value) || 0);
+      const pPct = Math.max(0, parseFloat(document.getElementById("paypalPct").value) || 0) / 100;
+      const pFix = Math.max(0, parseFloat(document.getElementById("paypalFix").value) || 0);
+
+      const stFee = amt > 0 ? amt * sPct + sFix : 0;
+      const ppFee = amt > 0 ? amt * pPct + pFix : 0;
+      const stNet = Math.max(0, amt - stFee);
+      const ppNet = Math.max(0, amt - ppFee);
+
+      const stAsk = sPct < 0.99 ? (amt + sFix) / (1 - sPct) : 0;
+      const ppAsk = pPct < 0.99 ? (amt + pFix) / (1 - pPct) : 0;
+
+      document.getElementById("stNet").textContent = `$${stNet.toFixed(2)}`;
+      document.getElementById("ppNet").textContent = `$${ppNet.toFixed(2)}`;
+      document.getElementById("stFee").textContent = `$${stFee.toFixed(2)}`;
+      document.getElementById("ppFee").textContent = `$${ppFee.toFixed(2)}`;
+      document.getElementById("stEff").textContent = `Effective Rate: ${amt > 0 ? ((stFee / amt) * 100).toFixed(2) : "0.00"}%`;
+      document.getElementById("ppEff").textContent = `Effective Rate: ${amt > 0 ? ((ppFee / amt) * 100).toFixed(2) : "0.00"}%`;
+      document.getElementById("stAsk").textContent = `$${stAsk.toFixed(2)}`;
+      document.getElementById("ppAsk").textContent = `$${ppAsk.toFixed(2)}`;
+      document.querySelectorAll(".targetNetLabel").forEach(el => el.textContent = amt.toFixed(2));
+
+      const diff = ppFee - stFee;
+      const banner = document.getElementById("winnerBanner");
+      if (Math.abs(diff) < 0.005) {
+        banner.textContent = "Both processors cost the exact same amount on this transaction.";
+      } else if (diff > 0) {
+        banner.textContent = `Stripe saves $${diff.toFixed(2)} on this transaction ($${(diff * 1000).toFixed(2)} saved per 1,000 orders).`;
+      } else {
+        banner.textContent = `PayPal saves $${Math.abs(diff).toFixed(2)} on this transaction ($${(Math.abs(diff) * 1000).toFixed(2)} saved per 1,000 orders).`;
+      }
+    }
+    calcCompare();
+  </script>
+</body>
+</html>

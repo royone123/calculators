@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shopify Profit Margin Calculator (with Ad Spend &amp; ROAS - 2026) | RHTKSW Tools</title>
+  <meta name="description" content="Calculate real Shopify profit margin, net profit per order, break-even ROAS, and max CPA across 2026 Shopify Basic, Grow, Advanced, and Plus plans." />
+  <link rel="canonical" href="https://rhtksw.com/shopify-profit-margin-calculator/" />
+  <style>
+:root {
+  --bg-page: #f5f7fb;
+  --bg-card: #ffffff;
+  --bg-subtle: #f8fafc;
+  --text-main: #0f172a;
+  --text-muted: #475569;
+  --text-light: #64748b;
+  --border-color: #e2e8f0;
+  --primary: #0f172a;
+  --accent: #0284c7;
+  --accent-soft: #e0f2fe;
+  --success: #059669;
+  --success-bg: #ecfdf5;
+  --warning: #d97706;
+  --warning-bg: #fffbeb;
+  --danger: #dc2626;
+  --danger-bg: #fef2f2;
+  --radius-lg: 14px;
+  --radius-md: 10px;
+  --radius-sm: 8px;
+  --shadow-card: 0 4px 20px rgba(15, 23, 42, 0.05);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+.container { max-width: 1120px; margin: 0 auto; padding: 20px 16px 64px; }
+.topbar {
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+  padding-bottom: 16px; margin-bottom: 24px; border-bottom: 1px solid var(--border-color);
+}
+.brand { font-weight: 800; font-size: 18px; letter-spacing: -0.02em; color: var(--primary); text-decoration: none; }
+.brand span { color: var(--accent); }
+.nav-links { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+.nav-links a { font-size: 13.5px; font-weight: 600; color: var(--text-muted); text-decoration: none; padding: 5px 8px; border-radius: 6px; }
+.nav-links a:hover, .nav-links a.active { color: var(--accent); background: var(--accent-soft); }
+.badge-update { font-size: 12px; font-weight: 600; color: var(--accent); background: var(--accent-soft); padding: 4px 10px; border-radius: 999px; }
+.hero { margin-bottom: 24px; }
+.hero h1 { font-size: clamp(24px, 3.6vw, 34px); line-height: 1.22; letter-spacing: -0.025em; margin-bottom: 10px; color: var(--primary); }
+.hero p { color: var(--text-muted); font-size: 15px; max-width: 800px; }
+.calc-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 22px; align-items: start; }
+@media (max-width: 900px) { .calc-grid { grid-template-columns: 1fr; } }
+.card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 22px; box-shadow: var(--shadow-card); }
+.card-title { font-size: 16px; font-weight: 700; margin-bottom: 16px; color: var(--primary); display: flex; justify-content: space-between; align-items: center; }
+.region-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: var(--bg-subtle); padding: 5px; border-radius: var(--radius-md); border: 1px solid var(--border-color); margin-bottom: 18px; }
+.region-btn { border: none; background: transparent; padding: 9px 12px; border-radius: var(--radius-sm); font-size: 13px; font-weight: 600; color: var(--text-muted); cursor: pointer; transition: all 0.15s ease; }
+.region-btn.active { background: var(--bg-card); color: var(--primary); box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08); }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 600px) { .form-grid { grid-template-columns: 1fr; } }
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+.form-group.full-width { grid-column: 1 / -1; }
+label { font-size: 13px; font-weight: 600; color: var(--text-main); }
+.hint { font-size: 11.5px; color: var(--text-light); }
+.input-wrap { position: relative; display: flex; align-items: center; }
+.prefix, .suffix { position: absolute; font-size: 13px; font-weight: 600; color: var(--text-light); pointer-events: none; }
+.prefix { left: 12px; }
+.suffix { right: 12px; }
+input[type="number"], select {
+  width: 100%; height: 40px; border: 1px solid var(--border-color); border-radius: var(--radius-sm);
+  background: var(--bg-card); color: var(--text-main); font-size: 14px; font-weight: 600; padding: 0 12px; outline: none;
+}
+.has-prefix input { padding-left: 26px; }
+.has-suffix input { padding-right: 28px; }
+input[type="number"]:focus, select:focus { border-color: var(--accent); }
+.presets { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 2px; }
+.preset-btn { font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 6px; border: 1px solid var(--border-color); background: var(--bg-subtle); color: var(--text-muted); cursor: pointer; }
+.preset-btn:hover, .preset-btn.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+.kpi-box { border-radius: var(--radius-md); padding: 18px; border: 1px solid var(--border-color); background: var(--bg-subtle); }
+.kpi-label { font-size: 12.5px; font-weight: 600; color: var(--text-muted); margin-bottom: 4px; }
+.kpi-value { font-size: 32px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; }
+.kpi-sub { margin-top: 8px; display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+.status-good { background: var(--success-bg); color: var(--success); }
+.status-warn { background: var(--warning-bg); color: var(--warning); }
+.status-bad { background: var(--danger-bg); color: var(--danger); }
+.metrics-mini { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+.mini-card { background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 12px; }
+.mini-card .m-label { font-size: 11.5px; color: var(--text-light); margin-bottom: 2px; }
+.mini-card .m-val { font-size: 16px; font-weight: 700; color: var(--primary); }
+.breakdown-list { border-top: 1px solid var(--border-color); padding-top: 12px; margin-top: 14px; display: flex; flex-direction: column; gap: 8px; font-size: 13.5px; }
+.breakdown-row { display: flex; justify-content: space-between; color: var(--text-muted); }
+.breakdown-row strong { color: var(--text-main); }
+.breakdown-row.total { border-top: 1px dashed var(--border-color); padding-top: 10px; margin-top: 2px; font-weight: 700; color: var(--primary); }
+.ad-slot-wrapper { margin: 26px 0; padding: 14px; background: var(--bg-card); border: 1px dashed #cbd5e1; border-radius: var(--radius-md); text-align: center; }
+.ad-label { display: block; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-light); margin-bottom: 8px; }
+.ad-placeholder-box { min-height: 90px; display: flex; align-items: center; justify-content: center; background: #f1f5f9; border-radius: 6px; color: var(--text-light); font-size: 12.5px; }
+.content-section { margin-top: 24px; display: grid; gap: 20px; }
+.content-section h2 { font-size: 20px; color: var(--primary); margin-bottom: 10px; }
+.content-section h3 { font-size: 16px; color: var(--primary); margin: 14px 0 6px; }
+.content-section p { color: var(--text-muted); font-size: 14.5px; margin-bottom: 10px; }
+.example-box { background: var(--bg-subtle); border-left: 4px solid var(--accent); padding: 14px 16px; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; margin: 12px 0; font-size: 14px; color: var(--text-main); }
+.faq-item { border-bottom: 1px solid var(--border-color); padding: 14px 0; }
+.faq-item:last-child { border-bottom: none; }
+.faq-q { font-weight: 700; font-size: 15px; color: var(--primary); margin-bottom: 6px; }
+.faq-a { font-size: 14px; color: var(--text-muted); }
+.related-tools { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; margin-top: 24px; }
+.tool-card-link { display: block; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 16px; text-decoration: none; color: inherit; transition: border-color 0.15s ease, transform 0.15s ease; }
+.tool-card-link:hover { border-color: var(--accent); transform: translateY(-2px); }
+.tool-card-link h3 { font-size: 15.5px; color: var(--primary); margin-bottom: 6px; }
+.tool-card-link p { font-size: 13px; color: var(--text-muted); }
+.site-footer { margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--border-color); text-align: center; font-size: 12.5px; color: var(--text-light); }
+.footer-links { display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; margin-bottom: 10px; }
+.footer-links a { color: var(--text-muted); text-decoration: none; font-weight: 600; }
+.footer-links a:hover { color: var(--accent); }
+.compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 720px) { .compare-grid { grid-template-columns: 1fr; } }
+.winner-banner { background: var(--success-bg); border: 1px solid #a7f3d0; color: var(--success); padding: 12px 16px; border-radius: var(--radius-md); font-weight: 700; font-size: 14px; margin-bottom: 16px; }
+.toggle-row { display: flex; align-items: center; justify-content: space-between; background: var(--bg-subtle); padding: 10px 12px; border-radius: var(--radius-sm); border: 1px solid var(--border-color); }
+</style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What are Shopify online credit card rates in 2026?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Using Shopify Payments in the US, standard online card rates are 2.9% + $0.30 on Basic, 2.7% + $0.30 on Grow, 2.5% + $0.30 on Advanced, and 2.25% + $0.30 on Plus."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do you calculate Break-Even ROAS for Shopify?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Break-Even ROAS equals Selling Price divided by Gross Margin before ad spend (Selling Price minus COGS, shipping, and transaction fees). If your actual ROAS is below Break-Even ROAS, each paid order loses money."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does Shopify charge extra if I do not use Shopify Payments?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Stores using third-party payment gateways pay an additional transaction fee on top of processor charges: 2.0% on Basic, 1.0% on Grow, 0.6% on Advanced, and 0.2% on Plus."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is a good profit margin for a Shopify store after ads?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "After product cost, shipping, processing fees, and ad spend, many profitable DTC brands aim for a 15% to 25% net contribution margin per order."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="container">
+    
+    <header class="topbar">
+      <a class="brand" href="/">RHTKSW<span>Tools</span></a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="/">All Tools</a>
+        <a href="/tiktok-shop-fee-calculator/">TikTok Shop</a>
+        <a href="/shopify-profit-margin-calculator/" class="active">Shopify Margin</a>
+        <a href="/stripe-vs-paypal-fee-calculator/">Stripe vs PayPal</a>
+      </nav>
+    </header>
+    
+    <section class="hero">
+      <h1>Shopify Profit Margin Calculator (With Ad Spend &amp; ROAS)</h1>
+      <p>Calculate true net order profit, contribution margin, break-even ROAS, and maximum allowable CPA using 2026 Shopify plan processing rates.</p>
+    </section>
+
+    <main class="calc-grid">
+      <div class="card">
+        <div class="card-title">
+          <span>Store &amp; Order Parameters</span>
+          <span class="badge-update">2026 Plans</span>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group full-width">
+            <label for="planSelect">Shopify Plan (2026 US Online Rates)</label>
+            <select id="planSelect" onchange="calculateShopify()">
+              <option value="basic" selected>Basic ($39/mo) — 2.9% + $0.30 (2.0% 3rd-party fee)</option>
+              <option value="grow">Grow ($105/mo) — 2.7% + $0.30 (1.0% 3rd-party fee)</option>
+              <option value="advanced">Advanced ($399/mo) — 2.5% + $0.30 (0.6% 3rd-party fee)</option>
+              <option value="plus">Plus ($2,300/mo) — 2.25% + $0.30 (0.2% 3rd-party fee)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <div class="toggle-row">
+              <label for="useShopifyPayments" style="margin:0;">Using Shopify Payments?</label>
+              <input type="checkbox" id="useShopifyPayments" checked onchange="calculateShopify()" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <div class="toggle-row">
+              <label for="intlCard" style="margin:0;">International Card (+1%)</label>
+              <input type="checkbox" id="intlCard" onchange="calculateShopify()" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="aov">Selling Price / AOV ($)</label>
+            <div class="input-wrap has-prefix">
+              <span class="prefix">$</span>
+              <input type="number" id="aov" value="65.00" min="0" step="0.01" oninput="calculateShopify()" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="shopifyCogs">Product Cost / COGS ($)</label>
+            <div class="input-wrap has-prefix">
+              <span class="prefix">$</span>
+              <input type="number" id="shopifyCogs" value="16.00" min="0" step="0.01" oninput="calculateShopify()" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="shopifyShip">Shipping &amp; Packaging ($)</label>
+            <div class="input-wrap has-prefix">
+              <span class="prefix">$</span>
+              <input type="number" id="shopifyShip" value="6.50" min="0" step="0.01" oninput="calculateShopify()" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="adMode">Ad Spend Input Mode</label>
+            <select id="adMode" onchange="toggleAdMode()">
+              <option value="roas" selected>Target ROAS (e.g. 2.8x)</option>
+              <option value="cpa">Ad Spend / CPA per Order ($)</option>
+            </select>
+          </div>
+
+          <div class="form-group full-width" id="roasGroup">
+            <label for="targetRoas">Target Ad ROAS (Return on Ad Spend)</label>
+            <div class="input-wrap has-suffix">
+              <input type="number" id="targetRoas" value="2.80" min="0.1" step="0.05" oninput="calculateShopify()" />
+              <span class="suffix">x</span>
+            </div>
+            <span class="hint" id="impliedCpaHint">Implied CPA: $23.21 per order</span>
+          </div>
+
+          <div class="form-group full-width" id="cpaGroup" style="display:none;">
+            <label for="manualCpa">Ad Spend / CPA per Order ($)</label>
+            <div class="input-wrap has-prefix">
+              <span class="prefix">$</span>
+              <input type="number" id="manualCpa" value="20.00" min="0" step="0.1" oninput="calculateShopify()" />
+            </div>
+            <span class="hint" id="impliedRoasHint">Implied ROAS: 3.25x</span>
+          </div>
+        </div>
+      </div>
+
+      <aside class="card">
+        <div class="card-title"><span>Order Profit &amp; ROAS Benchmarks</span></div>
+        <div class="kpi-box">
+          <div class="kpi-label">Net Profit per Order (After Ads)</div>
+          <div class="kpi-value" id="spProfitVal">$0.00</div>
+          <div class="kpi-sub status-good" id="spMarginBadge">Net Margin: 0.0%</div>
+        </div>
+
+        <div class="metrics-mini">
+          <div class="mini-card">
+            <div class="m-label">Break-Even ROAS</div>
+            <div class="m-val" id="beRoasVal">0.00x</div>
+          </div>
+          <div class="mini-card">
+            <div class="m-label">Max Break-Even CPA</div>
+            <div class="m-val" id="beCpaVal">$0.00</div>
+          </div>
+        </div>
+
+        <div class="breakdown-list">
+          <div class="breakdown-row"><span>Payment Processing Fee</span><strong id="spProcFee">$0.00</strong></div>
+          <div class="breakdown-row"><span>3rd-Party Gateway Surcharge</span><strong id="spThirdFee">$0.00</strong></div>
+          <div class="breakdown-row"><span>COGS + Shipping</span><strong id="spCogsShip">$0.00</strong></div>
+          <div class="breakdown-row"><span>Ad Spend per Order</span><strong id="spAdCost">$0.00</strong></div>
+          <div class="breakdown-row total"><span>Profit Before Ads</span><span id="spPreAdProfit">$0.00</span></div>
+        </div>
+      </aside>
+    </main>
+
+    <div class="ad-slot-wrapper" aria-label="Advertisement">
+      <span class="ad-label">Sponsored</span>
+      <div class="ad-placeholder-box">AdSense Responsive / 728x90 Banner Slot</div>
+    </div>
+
+    <section class="card content-section">
+      <div>
+        <h2>Understanding Break-Even ROAS &amp; True Shopify Net Margin</h2>
+        <p>Many media buyers scale campaigns based on gross revenue ROAS without subtracting payment processing fees, international card surcharges, or third-party gateway fees. Knowing your exact Break-Even ROAS tells you the minimum ad efficiency required before an order loses money.</p>
+        <h3>Core Formulas</h3>
+        <div class="example-box">
+          <strong>Profit Before Ads</strong> = AOV &minus; COGS &minus; Shipping &minus; Processing Fees<br />
+          <strong>Break-Even ROAS</strong> = AOV &divide; Profit Before Ads<br />
+          <strong>Net Order Profit</strong> = Profit Before Ads &minus; Ad Spend (CPA)
+        </div>
+        <h3>Worked Example ($65.00 Order on Shopify Basic)</h3>
+        <p>On a <strong>$65.00</strong> order using Shopify Payments on the Basic plan (2.9% + $0.30 = $2.19), subtracting $16.00 COGS and $6.50 shipping leaves <strong>$40.31</strong> before ads. Your Break-Even ROAS is <strong>1.61x</strong> ($65.00 &divide; $40.31). At a 2.80x ROAS ($23.21 CPA), your net profit per order is <strong>$17.10</strong> (26.3% net margin).</p>
+      </div>
+
+      <div>
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item">
+          <div class="faq-q">What are Shopify online credit card rates in 2026?</div>
+          <div class="faq-a">Using Shopify Payments in the US, standard online card rates are 2.9% + $0.30 on Basic, 2.7% + $0.30 on Grow, 2.5% + $0.30 on Advanced, and 2.25% + $0.30 on Plus.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">How do you calculate Break-Even ROAS for Shopify?</div>
+          <div class="faq-a">Divide your Average Order Value (AOV) by your pre-ad profit per order (AOV minus COGS, shipping, and transaction fees).</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Does Shopify charge extra if I do not use Shopify Payments?</div>
+          <div class="faq-a">Yes. Third-party gateways incur an extra Shopify transaction fee of 2.0% (Basic), 1.0% (Grow), 0.6% (Advanced), or 0.2% (Plus).</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">What is a good profit margin for a Shopify store after ads?</div>
+          <div class="faq-a">Many profitable ecommerce stores aim for 15% to 25% net contribution margin per order after all variable costs and ad spend.</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="related-tools">
+      <a class="tool-card-link" href="/tiktok-shop-fee-calculator/">
+        <h3>Previous: TikTok Shop Fee Calculator &rarr;</h3>
+        <p>Estimate TikTok Shop US/UK referral fees, creator facilitation, and affiliate commissions.</p>
+      </a>
+      <a class="tool-card-link" href="/stripe-vs-paypal-fee-calculator/">
+        <h3>Next: Stripe vs. PayPal Fee Calculator &rarr;</h3>
+        <p>Compare payment gateway fees and reverse invoice amounts.</p>
+      </a>
+    </div>
+    
+    <footer class="site-footer">
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/tiktok-shop-fee-calculator/">TikTok Shop Calculator</a>
+        <a href="/shopify-profit-margin-calculator/">Shopify Margin Calculator</a>
+        <a href="/stripe-vs-paypal-fee-calculator/">Stripe vs PayPal Calculator</a>
+        <a href="/privacy-policy/">Privacy Policy</a>
+        <a href="/disclaimer/">Disclaimer</a>
+      </div>
+      <p>&copy; 2026 RHTKSW Tools. Free ecommerce fee &amp; margin calculators for planning purposes only.</p>
+    </footer>
+
+  </div>
+
+  <script>
+    const PLAN_RATES = {
+      basic: { pct: 0.029, fixed: 0.30, thirdParty: 0.02 },
+      grow: { pct: 0.027, fixed: 0.30, thirdParty: 0.01 },
+      advanced: { pct: 0.025, fixed: 0.30, thirdParty: 0.006 },
+      plus: { pct: 0.0225, fixed: 0.30, thirdParty: 0.002 }
+    };
+    function toggleAdMode() {
+      const mode = document.getElementById("adMode").value;
+      document.getElementById("roasGroup").style.display = mode === "roas" ? "flex" : "none";
+      document.getElementById("cpaGroup").style.display = mode === "cpa" ? "flex" : "none";
+      calculateShopify();
+    }
+    function num(id) {
+      const v = parseFloat(document.getElementById(id).value);
+      return Number.isFinite(v) && v >= 0 ? v : 0;
+    }
+    function fmt(n) {
+      return `${n < 0 ? "-" : ""}$${Math.abs(n).toFixed(2)}`;
+    }
+    function calculateShopify() {
+      const plan = PLAN_RATES[document.getElementById("planSelect").value];
+      const useSP = document.getElementById("useShopifyPayments").checked;
+      const intl = document.getElementById("intlCard").checked;
+      const aov = num("aov");
+      const cogs = num("shopifyCogs");
+      const ship = num("shopifyShip");
+      const mode = document.getElementById("adMode").value;
+
+      const intlRate = intl ? 0.01 : 0;
+      const procFee = aov > 0 ? aov * (plan.pct + intlRate) + plan.fixed : 0;
+      const thirdFee = (!useSP && aov > 0) ? aov * plan.thirdParty : 0;
+      const preAdProfit = aov - cogs - ship - procFee - thirdFee;
+
+      let adCost = 0;
+      if (mode === "roas") {
+        const roas = Math.max(0.01, parseFloat(document.getElementById("targetRoas").value) || 0.01);
+        adCost = aov / roas;
+        document.getElementById("impliedCpaHint").textContent = `Implied CPA: ${fmt(adCost)} per order`;
+      } else {
+        adCost = num("manualCpa");
+        const impRoas = adCost > 0 ? aov / adCost : 0;
+        document.getElementById("impliedRoasHint").textContent = `Implied ROAS: ${impRoas.toFixed(2)}x`;
+      }
+
+      const netProfit = preAdProfit - adCost;
+      const netMargin = aov > 0 ? (netProfit / aov) * 100 : 0;
+      const beRoas = preAdProfit > 0 ? aov / preAdProfit : 0;
+      const beCpa = Math.max(0, preAdProfit);
+
+      const pEl = document.getElementById("spProfitVal");
+      pEl.textContent = fmt(netProfit);
+      pEl.style.color = netProfit >= 0 ? "var(--success)" : "var(--danger)";
+
+      const bEl = document.getElementById("spMarginBadge");
+      bEl.classList.remove("status-good", "status-warn", "status-bad");
+      if (netMargin >= 15) {
+        bEl.classList.add("status-good");
+        bEl.textContent = `Net Margin: ${netMargin.toFixed(1)}% (Healthy)`;
+      } else if (netMargin > 0) {
+        bEl.classList.add("status-warn");
+        bEl.textContent = `Net Margin: ${netMargin.toFixed(1)}% (Tight)`;
+      } else {
+        bEl.classList.add("status-bad");
+        bEl.textContent = `Net Margin: ${netMargin.toFixed(1)}% (Loss)`;
+      }
+
+      document.getElementById("beRoasVal").textContent = preAdProfit > 0 ? `${beRoas.toFixed(2)}x` : "N/A";
+      document.getElementById("beCpaVal").textContent = fmt(beCpa);
+      document.getElementById("spProcFee").textContent = fmt(procFee);
+      document.getElementById("spThirdFee").textContent = fmt(thirdFee);
+      document.getElementById("spCogsShip").textContent = fmt(cogs + ship);
+      document.getElementById("spAdCost").textContent = fmt(adCost);
+      document.getElementById("spPreAdProfit").textContent = fmt(preAdProfit);
+    }
+    calculateShopify();
+  </script>
+</body>
+</html>
