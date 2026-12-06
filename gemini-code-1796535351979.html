@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TikTok Shop Fee & Profit Calculator (2026 US & UK Rates) | 80TG</title>
+  <meta
+    name="description"
+    content="Calculate TikTok Shop seller fees, referral commission, creator facilitation fee, affiliate commission, return costs, and net profit margin for 2026 US & UK markets."
+  />
+  <style>
+    :root {
+      --bg-page: #f5f7fb;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-light: #64748b;
+      --border-color: #e2e8f0;
+      --primary: #0f172a;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --success: #059669;
+      --success-bg: #ecfdf5;
+      --warning: #d97706;
+      --warning-bg: #fffbeb;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 8px;
+      --shadow-card: 0 4px 20px rgba(15, 23, 42, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 16px 64px;
+    }
+
+    /* Top Minimal Header */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 18px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    .badge-update {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    /* Hero */
+    .hero {
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-size: clamp(24px, 3.6vw, 34px);
+      line-height: 1.22;
+      letter-spacing: -0.025em;
+      margin-bottom: 10px;
+      color: var(--primary);
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 15px;
+      max-width: 780px;
+    }
+
+    /* Calculator Grid */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .calc-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: var(--primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Region Segmented Control */
+    .region-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--bg-subtle);
+      padding: 5px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      margin-bottom: 18px;
+    }
+
+    .region-btn {
+      border: none;
+      background: transparent;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .region-btn.active {
+      background: var(--bg-card);
+      color: var(--primary);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+    }
+
+    /* Form Controls */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 600px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group.full-width {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .hint {
+      font-size: 11.5px;
+      color: var(--text-light);
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .prefix,
+    .suffix {
+      position: absolute;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-light);
+      pointer-events: none;
+    }
+
+    .prefix {
+      left: 12px;
+    }
+
+    .suffix {
+      right: 12px;
+    }
+
+    input[type="number"],
+    select {
+      width: 100%;
+      height: 40px;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 0 12px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .has-prefix input {
+      padding-left: 26px;
+    }
+
+    .has-suffix input {
+      padding-right: 28px;
+    }
+
+    input[type="number"]:focus,
+    select:focus {
+      border-color: var(--accent);
+    }
+
+    /* Quick Preset Buttons */
+    .presets {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 2px;
+    }
+
+    .preset-btn {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .preset-btn:hover,
+    .preset-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* Results Panel */
+    .results-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .kpi-box {
+      border-radius: var(--radius-md);
+      padding: 18px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+    }
+
+    .kpi-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .kpi-value {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+
+    .kpi-sub {
+      margin-top: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .status-good {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .status-warn {
+      background: var(--warning-bg);
+      color: var(--warning);
+    }
+
+    .status-bad {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .metrics-mini {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .mini-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+    }
+
+    .mini-card .m-label {
+      font-size: 11.5px;
+      color: var(--text-light);
+      margin-bottom: 2px;
+    }
+
+    .mini-card .m-val {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .breakdown-list {
+      border-top: 1px solid var(--border-color);
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13.5px;
+    }
+
+    .breakdown-row {
+      display: flex;
+      justify-content: space-between;
+      color: var(--text-muted);
+    }
+
+    .breakdown-row strong {
+      color: var(--text-main);
+    }
+
+    .breakdown-row.total {
+      border-top: 1px dashed var(--border-color);
+      padding-top: 10px;
+      margin-top: 2px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* Ad Slot Placeholder */
+    .ad-slot-wrapper {
+      margin: 26px 0;
+      padding: 14px;
+      background: var(--bg-card);
+      border: 1px dashed #cbd5e1;
+      border-radius: var(--radius-md);
+      text-align: center;
+    }
+
+    .ad-label {
+      display: block;
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-light);
+      margin-bottom: 8px;
+    }
+
+    .ad-placeholder-box {
+      min-height: 90px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f1f5f9;
+      border-radius: 6px;
+      color: var(--text-light);
+      font-size: 12.5px;
+    }
+
+    /* Content & FAQ Section */
+    .content-section {
+      margin-top: 24px;
+      display: grid;
+      gap: 20px;
+    }
+
+    .content-section h2 {
+      font-size: 20px;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    .content-section h3 {
+      font-size: 16px;
+      color: var(--primary);
+      margin: 14px 0 6px;
+    }
+
+    .content-section p {
+      color: var(--text-muted);
+      font-size: 14.5px;
+      margin-bottom: 10px;
+    }
+
+    .example-box {
+      background: var(--bg-subtle);
+      border-left: 4px solid var(--accent);
+      padding: 14px 16px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      margin: 12px 0;
+      font-size: 14px;
+      color: var(--text-main);
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border-color);
+      padding: 14px 0;
+    }
+
+    .faq-item:last-child {
+      border-bottom: none;
+    }
+
+    .faq-q {
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .faq-a {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .footer-note {
+      margin-top: 28px;
+      font-size: 12px;
+      color: var(--text-light);
+      text-align: center;
+    }
+  </style>
+
+  <!-- FAQPage Structured Data for SEO -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How are TikTok Shop seller commissions calculated in 2026?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "TikTok Shop fees are generally calculated on the final customer payment amount after seller discounts. In the US market, standard referral commissions sit around 8% (with category exceptions), alongside creator facilitation fees, payment processing charges, and optional affiliate commissions."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does TikTok Shop charge commission before or after seller discounts?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Platform commission rates apply to the net item price paid by the buyer after seller-funded discounts rather than the crossed-out list price."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do affiliate commissions and return rates affect real profit?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "If you use TikTok Shop affiliates, their commission percentage is deducted per order. In addition, returned orders reduce net realized revenue and can trigger refund administration fees, so factoring an estimated return rate into unit economics prevents overestimating margin."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is a healthy net profit margin for a TikTok Shop product?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Many sellers target at least 15% to 25%+ net profit margin after COGS, fulfillment, platform fees, affiliate payouts, return allowances, and ad spend to absorb creative testing and seasonal fluctuations."
+          }
+        }
+      ]
+    }
+  </script>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <a class="brand" href="#">80<span>TG</span> Tools</a>
+      <span class="badge-update">2026 US &amp; UK Rate Presets</span>
+    </header>
+
+    <section class="hero">
+      <h1>TikTok Shop Fee &amp; Profit Calculator (2026 US &amp; UK)</h1>
+      <p>
+        Estimate your real per-order net profit, profit margin, break-even price, and fee breakdown after
+        discounts, platform commission, creator facilitation fees, affiliate payouts, returns, and ad spend.
+      </p>
+    </section>
+
+    <main class="calc-grid">
+      <!-- Left: Inputs -->
+      <div class="card">
+        <div class="card-title">
+          <span>Order &amp; Cost Inputs</span>
+          <span class="hint" id="currencyLabel">Currency: USD ($)</span>
+        </div>
+
+        <div class="region-switch" role="group" aria-label="Marketplace Region">
+          <button type="button" class="region-btn active" id="btnUS" onclick="setRegion('US')">
+            US Market (2026 Preset)
+          </button>
+          <button type="button" class="region-btn" id="btnUK" onclick="setRegion('UK')">
+            UK Market (2026 Preset)
+          </button>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="sellingPrice">List Selling Price</label>
+            <div class="input-wrap has-prefix">
+              <span class="prefix sym">$</span>
+              <input type="number" id="sellingPrice" value="49.99" min="0" step="0.01" oninput="calculate()" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="sellerDiscount">Seller Discount</label>
+            <div class="input-wrap has-prefix">
+              <span class="prefix sym">$</span>
+              <input type="number" id="sellerDiscount" value="5.00" min="0" step="0.01" oninput="calculate()" />
+            </div>
+            <span class="hint">Fees apply to net discounted price</span>
+          </div>
+
+          <div class="form-group">
+            <label for="cogs">Product Cost (COGS)</label>
+            <div class="input-wrap has-prefix">
+              <span class="prefix sym">$</span>
+              <input type="number" id="cogs" value="11.50" min="0" step="0.01" oninput="calculate()" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="shippingCost">Shipping / Fulfillment Cost</label>
+            <div class="input-wrap has-prefix">
+              <span class="prefix sym">$</span>
+              <input type="number" id="shippingCost" value="5.50" min="0" step="0.01" oninput="calculate()" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="referralRate">Platform Referral Fee (%)</label>
+            <div class="input-wrap has-suffix">
+              <input type="number" id="referralRate" value="8.0" min="0" max="50" step="0.1" oninput="calculate()" />
+              <span class="suffix">%</span>
+            </div>
+            <span class="hint" id="referralHint">US 2026 standard preset: 8.0%</span>
+          </div>
+
+          <div class="form-group">
+            <label for="extraPlatformRate">Facilitation &amp; Processing (%)</label>
+            <div class="input-wrap has-suffix">
+              <input type="number" id="extraPlatformRate" value="3.6" min="0" max="30" step="0.1" oninput="calculate()" />
+              <span class="suffix">%</span>
+            </div>
+            <span class="hint">Creator facilitation + payment processing</span>
+          </div>
+
+          <div class="form-group full-width">
+            <label for="affiliateRate">Affiliate Commission (%)</label>
+            <div class="input-wrap has-suffix">
+              <input type="number" id="affiliateRate" value="15.0" min="0" max="80" step="0.5" oninput="setAffiliate(this.value)" />
+              <span class="suffix">%</span>
+            </div>
+            <div class="presets">
+              <button type="button" class="preset-btn" data-aff="0" onclick="applyAffiliatePreset(0)">0% Self</button>
+              <button type="button" class="preset-btn" data-aff="10" onclick="applyAffiliatePreset(10)">10%</button>
+              <button type="button" class="preset-btn active" data-aff="15" onclick="applyAffiliatePreset(15)">15%</button>
+              <button type="button" class="preset-btn" data-aff="20" onclick="applyAffiliatePreset(20)">20%</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="returnRate">Estimated Return Rate (%)</label>
+            <div class="input-wrap has-suffix">
+              <input type="number" id="returnRate" value="8.0" min="0" max="100" step="0.5" oninput="calculate()" />
+              <span class="suffix">%</span>
+            </div>
+            <span class="hint">Includes margin drag &amp; refund admin allowance</span>
+          </div>
+
+          <div class="form-group">
+            <label for="adSpend">Ad Spend / CPA per Order</label>
+            <div class="input-wrap has-prefix">
+              <span class="prefix sym">$</span>
+              <input type="number" id="adSpend" value="4.00" min="0" step="0.1" oninput="calculate()" />
+            </div>
+            <span class="hint">Paid ads or spark/creator seeding per order</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Results -->
+      <aside class="results-panel">
+        <div class="card">
+          <div class="card-title">
+            <span>Profitability Summary</span>
+          </div>
+
+          <div class="kpi-box">
+            <div class="kpi-label">Estimated Net Profit per Order</div>
+            <div class="kpi-value" id="netProfitVal">$0.00</div>
+            <div class="kpi-sub status-good" id="marginBadge">Net Margin: 0.0%</div>
+          </div>
+
+          <div class="metrics-mini" style="margin-top: 12px;">
+            <div class="mini-card">
+              <div class="m-label">Net Buyer Price</div>
+              <div class="m-val" id="netPriceVal">$0.00</div>
+            </div>
+            <div class="mini-card">
+              <div class="m-label">Break-Even Price</div>
+              <div class="m-val" id="breakEvenVal">$0.00</div>
+            </div>
+          </div>
+
+          <div class="breakdown-list">
+            <div class="breakdown-row">
+              <span>Platform Referral Fee</span>
+              <strong id="referralFeeVal">$0.00</strong>
+            </div>
+            <div class="breakdown-row">
+              <span>Facilitation &amp; Processing</span>
+              <strong id="extraFeeVal">$0.00</strong>
+            </div>
+            <div class="breakdown-row">
+              <span>Affiliate Commission</span>
+              <strong id="affiliateFeeVal">$0.00</strong>
+            </div>
+            <div class="breakdown-row">
+              <span>COGS + Shipping</span>
+              <strong id="cogsShipVal">$0.00</strong>
+            </div>
+            <div class="breakdown-row">
+              <span>Return Allowance &amp; Ad CPA</span>
+              <strong id="returnAdVal">$0.00</strong>
+            </div>
+            <div class="breakdown-row total">
+              <span>Total Deductions per Order</span>
+              <span id="totalDeductionVal">$0.00</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- High-Visibility AdSense Placeholder Slot -->
+    <div class="ad-slot-wrapper" aria-label="Advertisement">
+      <span class="ad-label">Sponsored</span>
+      <div class="ad-placeholder-box" id="adsense-slot-results">
+        <!-- Replace with your AdSense <ins class="adsbygoogle" ...></ins> unit -->
+        AdSense Responsive / 728x90 Banner Slot
+      </div>
+    </div>
+
+    <!-- SEO Guide & FAQ -->
+    <section class="card content-section">
+      <div>
+        <h2>How TikTok Shop Profit &amp; Fee Calculation Works</h2>
+        <p>
+          Many sellers overestimate TikTok Shop profits by subtracting only manufacturing cost and shipping from
+          their original list price. True unit economics requires accounting for promotional discounts, platform
+          commission tiers, creator facilitation and payment fees, affiliate commissions, ad spend, and return
+          friction.
+        </p>
+
+        <h3>Core Formula</h3>
+        <div class="example-box">
+          <strong>Net Order Price</strong> = List Price − Seller Discount<br />
+          <strong>Total TikTok &amp; Affiliate Fees</strong> = (Net Order Price × Referral %) + (Net Order Price × Facilitation &amp; Processing %) + (Net Order Price × Affiliate %)<br />
+          <strong>Net Profit</strong> = Net Order Price − Total Fees − COGS − Shipping − Ad CPA − Return Allowance
+        </div>
+
+        <h3>Worked Example ($49.99 Item, $5.00 Discount, 15% Affiliate)</h3>
+        <p>
+          Suppose you list a product at <strong>$49.99</strong> and apply a <strong>$5.00</strong> seller discount,
+          leaving a net customer payment of <strong>$44.99</strong>. If your referral rate is <strong>8.0%</strong>,
+          facilitation and processing combine to <strong>3.6%</strong>, and affiliate commission is
+          <strong>15.0%</strong>, total fee deductions on that order are roughly <strong>$11.97</strong> before
+          subtracting your $11.50 COGS, $5.50 shipping, $4.00 ad spend, and return allowance.
+        </p>
+      </div>
+
+      <div>
+        <h2>Frequently Asked Questions</h2>
+
+        <div class="faq-item">
+          <div class="faq-q">How are TikTok Shop seller commissions calculated in 2026?</div>
+          <div class="faq-a">
+            TikTok Shop fees are generally calculated on the final customer payment amount after seller discounts. In
+            the US market, standard referral commissions sit around 8% (with category exceptions), alongside creator
+            facilitation fees, payment processing charges, and optional affiliate commissions.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q">Does TikTok Shop charge commission before or after seller discounts?</div>
+          <div class="faq-a">
+            Platform commission rates apply to the net item price paid by the buyer after seller-funded discounts
+            rather than the crossed-out list price.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q">How do affiliate commissions and return rates affect real profit?</div>
+          <div class="faq-a">
+            If you use TikTok Shop affiliates, their commission percentage is deducted per order. In addition,
+            returned orders reduce net realized revenue and can trigger refund administration fees, so factoring an
+            estimated return rate into unit economics prevents overestimating margin.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q">What is a healthy net profit margin for a TikTok Shop product?</div>
+          <div class="faq-a">
+            Many sellers target at least 15% to 25%+ net profit margin after COGS, fulfillment, platform fees,
+            affiliate payouts, return allowances, and ad spend to absorb creative testing and seasonal
+            fluctuations.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <p class="footer-note">
+      Disclaimer: Preset rates are provided for planning and estimation purposes. Always verify live category and
+      region fee schedules inside your TikTok Shop Seller Center.
+    </p>
+  </div>
+
+  <script>
+    const REGION_CONFIG = {
+      US: {
+        symbol: "$",
+        label: "Currency: USD ($)",
+        referralRate: 8.0,
+        extraPlatformRate: 3.6,
+        hint: "US 2026 standard preset: 8.0% referral",
+        refundAdminFee: 2.0
+      },
+      UK: {
+        symbol: "£",
+        label: "Currency: GBP (£)",
+        referralRate: 9.0,
+        extraPlatformRate: 2.5,
+        hint: "UK preset: 9.0% referral (adjust per category)",
+        refundAdminFee: 1.5
+      }
+    };
+
+    let currentRegion = "US";
+
+    function fmtMoney(num) {
+      const sym = REGION_CONFIG[currentRegion].symbol;
+      const sign = num < 0 ? "-" : "";
+      return `${sign}${sym}${Math.abs(num).toFixed(2)}`;
+    }
+
+    function setRegion(region) {
+      currentRegion = region;
+      const cfg = REGION_CONFIG[region];
+
+      document.getElementById("btnUS").classList.toggle("active", region === "US");
+      document.getElementById("btnUK").classList.toggle("active", region === "UK");
+      document.getElementById("currencyLabel").textContent = cfg.label;
+      document.getElementById("referralRate").value = cfg.referralRate.toFixed(1);
+      document.getElementById("extraPlatformRate").value = cfg.extraPlatformRate.toFixed(1);
+      document.getElementById("referralHint").textContent = cfg.hint;
+
+      document.querySelectorAll(".sym").forEach((el) => {
+        el.textContent = cfg.symbol;
+      });
+
+      calculate();
+    }
+
+    function applyAffiliatePreset(val) {
+      document.getElementById("affiliateRate").value = val.toFixed(1);
+      syncAffiliateButtons(val);
+      calculate();
+    }
+
+    function setAffiliate(val) {
+      const num = parseFloat(val) || 0;
+      syncAffiliateButtons(num);
+      calculate();
+    }
+
+    function syncAffiliateButtons(val) {
+      document.querySelectorAll(".preset-btn").forEach((btn) => {
+        const presetVal = parseFloat(btn.getAttribute("data-aff"));
+        btn.classList.toggle("active", Math.abs(presetVal - val) < 0.001);
+      });
+    }
+
+    function numVal(id) {
+      const v = parseFloat(document.getElementById(id).value);
+      return Number.isFinite(v) && v >= 0 ? v : 0;
+    }
+
+    function calculate() {
+      const listPrice = numVal("sellingPrice");
+      const discount = numVal("sellerDiscount");
+      const cogs = numVal("cogs");
+      const shipping = numVal("shippingCost");
+      const referralPct = numVal("referralRate") / 100;
+      const extraPct = numVal("extraPlatformRate") / 100;
+      const affiliatePct = numVal("affiliateRate") / 100;
+      const returnPct = numVal("returnRate") / 100;
+      const adCpa = numVal("adSpend");
+
+      const netPrice = Math.max(0, listPrice - discount);
+      const referralFee = netPrice * referralPct;
+      const extraFee = netPrice * extraPct;
+      const affiliateFee = netPrice * affiliatePct;
+
+      // Return allowance estimates lost net margin contribution + refund admin drag
+      const grossBeforeReturn = netPrice - (referralFee + extraFee + affiliateFee + cogs + shipping);
+      const refundAdmin = REGION_CONFIG[currentRegion].refundAdminFee;
+      const returnAllowance = returnPct * (Math.max(0, grossBeforeReturn) + refundAdmin);
+
+      const totalFees = referralFee + extraFee + affiliateFee;
+      const totalDeductions = totalFees + cogs + shipping + returnAllowance + adCpa;
+      const netProfit = netPrice - totalDeductions;
+      const netMargin = netPrice > 0 ? (netProfit / netPrice) * 100 : 0;
+
+      // Break-even net price where netProfit == 0
+      const combinedRate = referralPct + extraPct + affiliatePct + returnPct * (1 - (referralPct + extraPct + affiliatePct));
+      const fixedCosts = cogs + shipping + adCpa + returnPct * refundAdmin;
+      const breakEvenPrice = combinedRate < 0.99 ? Math.max(0, fixedCosts / (1 - combinedRate)) : 0;
+
+      const profitEl = document.getElementById("netProfitVal");
+      profitEl.textContent = fmtMoney(netProfit);
+      profitEl.style.color = netProfit >= 0 ? "var(--success)" : "var(--danger)";
+
+      const badgeEl = document.getElementById("marginBadge");
+      badgeEl.classList.remove("status-good", "status-warn", "status-bad");
+      if (netMargin >= 18) {
+        badgeEl.classList.add("status-good");
+        badgeEl.textContent = `Net Margin: ${netMargin.toFixed(1)}% (Healthy)`;
+      } else if (netMargin > 0) {
+        badgeEl.classList.add("status-warn");
+        badgeEl.textContent = `Net Margin: ${netMargin.toFixed(1)}% (Tight)`;
+      } else {
+        badgeEl.classList.add("status-bad");
+        badgeEl.textContent = `Net Margin: ${netMargin.toFixed(1)}% (Loss)`;
+      }
+
+      document.getElementById("netPriceVal").textContent = fmtMoney(netPrice);
+      document.getElementById("breakEvenVal").textContent = fmtMoney(breakEvenPrice);
+      document.getElementById("referralFeeVal").textContent = fmtMoney(referralFee);
+      document.getElementById("extraFeeVal").textContent = fmtMoney(extraFee);
+      document.getElementById("affiliateFeeVal").textContent = fmtMoney(affiliateFee);
+      document.getElementById("cogsShipVal").textContent = fmtMoney(cogs + shipping);
+      document.getElementById("returnAdVal").textContent = fmtMoney(returnAllowance + adCpa);
+      document.getElementById("totalDeductionVal").textContent = fmtMoney(totalDeductions);
+    }
+
+    calculate();
+  </script>
+</body>
+</html>
