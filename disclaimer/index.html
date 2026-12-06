@@ -1,1 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Disclaimer | RHTKSW Tools</title>
+  <link rel="canonical" href="https://rhtksw.com/disclaimer/" />
+  <style>
+:root {
+  --bg-page: #f5f7fb;
+  --bg-card: #ffffff;
+  --bg-subtle: #f8fafc;
+  --text-main: #0f172a;
+  --text-muted: #475569;
+  --text-light: #64748b;
+  --border-color: #e2e8f0;
+  --primary: #0f172a;
+  --accent: #0284c7;
+  --accent-soft: #e0f2fe;
+  --success: #059669;
+  --success-bg: #ecfdf5;
+  --warning: #d97706;
+  --warning-bg: #fffbeb;
+  --danger: #dc2626;
+  --danger-bg: #fef2f2;
+  --radius-lg: 14px;
+  --radius-md: 10px;
+  --radius-sm: 8px;
+  --shadow-card: 0 4px 20px rgba(15, 23, 42, 0.05);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+.container { max-width: 1120px; margin: 0 auto; padding: 20px 16px 64px; }
+.topbar {
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+  padding-bottom: 16px; margin-bottom: 24px; border-bottom: 1px solid var(--border-color);
+}
+.brand { font-weight: 800; font-size: 18px; letter-spacing: -0.02em; color: var(--primary); text-decoration: none; }
+.brand span { color: var(--accent); }
+.nav-links { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+.nav-links a { font-size: 13.5px; font-weight: 600; color: var(--text-muted); text-decoration: none; padding: 5px 8px; border-radius: 6px; }
+.nav-links a:hover, .nav-links a.active { color: var(--accent); background: var(--accent-soft); }
+.badge-update { font-size: 12px; font-weight: 600; color: var(--accent); background: var(--accent-soft); padding: 4px 10px; border-radius: 999px; }
+.hero { margin-bottom: 24px; }
+.hero h1 { font-size: clamp(24px, 3.6vw, 34px); line-height: 1.22; letter-spacing: -0.025em; margin-bottom: 10px; color: var(--primary); }
+.hero p { color: var(--text-muted); font-size: 15px; max-width: 800px; }
+.calc-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 22px; align-items: start; }
+@media (max-width: 900px) { .calc-grid { grid-template-columns: 1fr; } }
+.card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 22px; box-shadow: var(--shadow-card); }
+.card-title { font-size: 16px; font-weight: 700; margin-bottom: 16px; color: var(--primary); display: flex; justify-content: space-between; align-items: center; }
+.region-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: var(--bg-subtle); padding: 5px; border-radius: var(--radius-md); border: 1px solid var(--border-color); margin-bottom: 18px; }
+.region-btn { border: none; background: transparent; padding: 9px 12px; border-radius: var(--radius-sm); font-size: 13px; font-weight: 600; color: var(--text-muted); cursor: pointer; transition: all 0.15s ease; }
+.region-btn.active { background: var(--bg-card); color: var(--primary); box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08); }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 600px) { .form-grid { grid-template-columns: 1fr; } }
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+.form-group.full-width { grid-column: 1 / -1; }
+label { font-size: 13px; font-weight: 600; color: var(--text-main); }
+.hint { font-size: 11.5px; color: var(--text-light); }
+.input-wrap { position: relative; display: flex; align-items: center; }
+.prefix, .suffix { position: absolute; font-size: 13px; font-weight: 600; color: var(--text-light); pointer-events: none; }
+.prefix { left: 12px; }
+.suffix { right: 12px; }
+input[type="number"], select {
+  width: 100%; height: 40px; border: 1px solid var(--border-color); border-radius: var(--radius-sm);
+  background: var(--bg-card); color: var(--text-main); font-size: 14px; font-weight: 600; padding: 0 12px; outline: none;
+}
+.has-prefix input { padding-left: 26px; }
+.has-suffix input { padding-right: 28px; }
+input[type="number"]:focus, select:focus { border-color: var(--accent); }
+.presets { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 2px; }
+.preset-btn { font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 6px; border: 1px solid var(--border-color); background: var(--bg-subtle); color: var(--text-muted); cursor: pointer; }
+.preset-btn:hover, .preset-btn.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+.kpi-box { border-radius: var(--radius-md); padding: 18px; border: 1px solid var(--border-color); background: var(--bg-subtle); }
+.kpi-label { font-size: 12.5px; font-weight: 600; color: var(--text-muted); margin-bottom: 4px; }
+.kpi-value { font-size: 32px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; }
+.kpi-sub { margin-top: 8px; display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+.status-good { background: var(--success-bg); color: var(--success); }
+.status-warn { background: var(--warning-bg); color: var(--warning); }
+.status-bad { background: var(--danger-bg); color: var(--danger); }
+.metrics-mini { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+.mini-card { background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 12px; }
+.mini-card .m-label { font-size: 11.5px; color: var(--text-light); margin-bottom: 2px; }
+.mini-card .m-val { font-size: 16px; font-weight: 700; color: var(--primary); }
+.breakdown-list { border-top: 1px solid var(--border-color); padding-top: 12px; margin-top: 14px; display: flex; flex-direction: column; gap: 8px; font-size: 13.5px; }
+.breakdown-row { display: flex; justify-content: space-between; color: var(--text-muted); }
+.breakdown-row strong { color: var(--text-main); }
+.breakdown-row.total { border-top: 1px dashed var(--border-color); padding-top: 10px; margin-top: 2px; font-weight: 700; color: var(--primary); }
+.ad-slot-wrapper { margin: 26px 0; padding: 14px; background: var(--bg-card); border: 1px dashed #cbd5e1; border-radius: var(--radius-md); text-align: center; }
+.ad-label { display: block; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-light); margin-bottom: 8px; }
+.ad-placeholder-box { min-height: 90px; display: flex; align-items: center; justify-content: center; background: #f1f5f9; border-radius: 6px; color: var(--text-light); font-size: 12.5px; }
+.content-section { margin-top: 24px; display: grid; gap: 20px; }
+.content-section h2 { font-size: 20px; color: var(--primary); margin-bottom: 10px; }
+.content-section h3 { font-size: 16px; color: var(--primary); margin: 14px 0 6px; }
+.content-section p { color: var(--text-muted); font-size: 14.5px; margin-bottom: 10px; }
+.example-box { background: var(--bg-subtle); border-left: 4px solid var(--accent); padding: 14px 16px; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; margin: 12px 0; font-size: 14px; color: var(--text-main); }
+.faq-item { border-bottom: 1px solid var(--border-color); padding: 14px 0; }
+.faq-item:last-child { border-bottom: none; }
+.faq-q { font-weight: 700; font-size: 15px; color: var(--primary); margin-bottom: 6px; }
+.faq-a { font-size: 14px; color: var(--text-muted); }
+.related-tools { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; margin-top: 24px; }
+.tool-card-link { display: block; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 16px; text-decoration: none; color: inherit; transition: border-color 0.15s ease, transform 0.15s ease; }
+.tool-card-link:hover { border-color: var(--accent); transform: translateY(-2px); }
+.tool-card-link h3 { font-size: 15.5px; color: var(--primary); margin-bottom: 6px; }
+.tool-card-link p { font-size: 13px; color: var(--text-muted); }
+.site-footer { margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--border-color); text-align: center; font-size: 12.5px; color: var(--text-light); }
+.footer-links { display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; margin-bottom: 10px; }
+.footer-links a { color: var(--text-muted); text-decoration: none; font-weight: 600; }
+.footer-links a:hover { color: var(--accent); }
+.compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 720px) { .compare-grid { grid-template-columns: 1fr; } }
+.winner-banner { background: var(--success-bg); border: 1px solid #a7f3d0; color: var(--success); padding: 12px 16px; border-radius: var(--radius-md); font-weight: 700; font-size: 14px; margin-bottom: 16px; }
+.toggle-row { display: flex; align-items: center; justify-content: space-between; background: var(--bg-subtle); padding: 10px 12px; border-radius: var(--radius-sm); border: 1px solid var(--border-color); }
+</style>
+</head>
+<body>
+  <div class="container">
+    
+    <header class="topbar">
+      <a class="brand" href="/">RHTKSW<span>Tools</span></a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="/">All Tools</a>
+        <a href="/tiktok-shop-fee-calculator/">TikTok Shop</a>
+        <a href="/shopify-profit-margin-calculator/">Shopify Margin</a>
+        <a href="/stripe-vs-paypal-fee-calculator/">Stripe vs PayPal</a>
+      </nav>
+    </header>
+    
+    <section class="card content-section">
+      <div>
+        <h1>Financial &amp; Fee Calculation Disclaimer</h1>
+        <p>The calculators, preset fee rates, and examples provided on RHTKSW Tools (https://rhtksw.com/) are for informational and planning purposes only and do not constitute financial, accounting, tax, or legal advice.</p>
+        <p>Platform referral commissions, payment processing rates, cross-border fees, and subscription tiers change periodically and may vary by product category, merchant volume, or jurisdiction. Always verify your exact live fee schedule inside your TikTok Shop Seller Center, Shopify Admin, Stripe Dashboard, or PayPal Account before making pricing or inventory decisions.</p>
+      </div>
+    </section>
+    
+    <footer class="site-footer">
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/tiktok-shop-fee-calculator/">TikTok Shop Calculator</a>
+        <a href="/shopify-profit-margin-calculator/">Shopify Margin Calculator</a>
+        <a href="/stripe-vs-paypal-fee-calculator/">Stripe vs PayPal Calculator</a>
+        <a href="/privacy-policy/">Privacy Policy</a>
+        <a href="/disclaimer/">Disclaimer</a>
+      </div>
+      <p>&copy; 2026 RHTKSW Tools. Free ecommerce fee &amp; margin calculators for planning purposes only.</p>
+    </footer>
 
+  </div>
+</body>
+</html>
