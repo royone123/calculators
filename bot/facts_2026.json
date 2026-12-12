@@ -1,0 +1,135 @@
+{
+  "as_of": "2026-12",
+  "verified": false,
+  "verified_note": "Set to true after you have checked every number against the official pages in review_checklist. The generator prints a warning and marks articles as 'unverified data' while this is false.",
+  "disclaimer": "Fee figures reflect the published 2026 schedules we model in our calculators. Platforms change rates without notice and some categories differ, so confirm current numbers in your own seller dashboard before repricing.",
+  "sources": [
+    {
+      "name": "TikTok Shop Seller Center - fees and payouts",
+      "url": "https://seller-us.tiktok.com/"
+    },
+    {
+      "name": "Shopify pricing and plan comparison",
+      "url": "https://www.shopify.com/pricing"
+    },
+    {
+      "name": "Shopify Payments pricing help doc",
+      "url": "https://help.shopify.com/en/manual/payments/shopify-payments/pricing"
+    },
+    {
+      "name": "Stripe pricing",
+      "url": "https://stripe.com/pricing"
+    },
+    {
+      "name": "PayPal merchant fees",
+      "url": "https://www.paypal.com/us/webapps/mpp/merchant-fees"
+    }
+  ],
+  "review_checklist": [
+    {
+      "item": "TikTok Shop US referral commission rate (%)",
+      "where": "https://seller-us.tiktok.com/ (Seller Center > Fees & Payments) or https://developers.tiktok.com/doc/shop-fees"
+    },
+    {
+      "item": "Shopify plan monthly prices (Basic / Grow / Advanced)",
+      "where": "https://www.shopify.com/pricing"
+    },
+    {
+      "item": "Shopify Payments online card rates per plan",
+      "where": "https://help.shopify.com/en/manual/payments/shopify-payments/pricing"
+    },
+    {
+      "item": "Shopify third-party gateway surcharge percentages per plan",
+      "where": "https://help.shopify.com/en/manual/payments/third-party-payment-providers"
+    },
+    {
+      "item": "Stripe US card rate, international surcharge, currency conversion, dispute fee",
+      "where": "https://stripe.com/pricing"
+    },
+    {
+      "item": "PayPal US commercial transaction rate, fixed fee, cross-border and conversion rates",
+      "where": "https://www.paypal.com/us/webapps/mpp/merchant-fees"
+    }
+  ],
+  "tools": {
+    "/tiktok-shop-fee-calculator/": {
+      "label": "TikTok Shop",
+      "providers": [
+        {
+          "name": "Referral commission",
+          "pct": 6.0,
+          "fixed": 0.0,
+          "basis": "item price after seller discount"
+        }
+      ],
+      "table": {
+        "caption": "2026 TikTok Shop US fee schedule used in this guide",
+        "columns": ["Fee component", "Rate", "Charged on", "What to watch"],
+        "rows": [
+          ["Referral commission", "6.0%", "Item price after seller-funded discounts", "Most categories sit at 6%; a minority run 5-8%. Verify your category in Seller Center."],
+          ["Payment processing", "Included", "Not billed as a separate line on US statements", "If your account statement shows a processing line, add it in the calculator."],
+          ["Affiliate / creator commission", "Seller-set, commonly 10-20%", "Item price after discounts", "Open Plan defaults to a low rate; Target Plan rates of 15-20% are what actually move GMV."],
+          ["Refund administration", "Order-dependent", "Refunded amount", "Applies on some seller-fault returns; model it as a reserve, not a fixed rate."],
+          ["Shipping subsidy / free shipping", "Seller-funded", "Per order", "Treat as a cost line next to COGS, never as a marketing expense."]
+        ]
+      }
+    },
+    "/shopify-profit-margin-calculator/": {
+      "label": "Shopify",
+      "providers": [
+        {
+          "name": "Shopify Payments (Basic)",
+          "pct": 2.9,
+          "fixed": 0.30,
+          "basis": "order total charged to the card"
+        }
+      ],
+      "table": {
+        "caption": "2026 Shopify cost stack used in this guide (Basic plan baseline)",
+        "columns": ["Cost component", "Basic", "Grow", "Advanced"],
+        "rows": [
+          ["Monthly subscription", "$39", "$105", "$399"],
+          ["Shopify Payments online card rate", "2.9% + $0.30", "2.7% + $0.30", "2.5% + $0.30"],
+          ["Surcharge if you use a third-party gateway", "2.0%", "1.0%", "0.5%"],
+          ["Typical app stack (reviews, email, analytics)", "$30-$120/mo", "$60-$200/mo", "$100-$300/mo"],
+          ["Staff + fulfillment overhead", "Your numbers", "Your numbers", "Your numbers"]
+        ]
+      }
+    },
+    "/stripe-vs-paypal-fee-calculator/": {
+      "label": "Stripe vs. PayPal",
+      "providers": [
+        {
+          "name": "Stripe (US card)",
+          "pct": 2.9,
+          "fixed": 0.30,
+          "basis": "charge amount"
+        },
+        {
+          "name": "PayPal (US commercial)",
+          "pct": 3.49,
+          "fixed": 0.49,
+          "basis": "charge amount"
+        }
+      ],
+      "table": {
+        "caption": "2026 Stripe vs. PayPal published rates used in this guide",
+        "columns": ["Fee component", "Stripe", "PayPal", "Notes"],
+        "rows": [
+          ["Domestic card / commercial rate", "2.9% + $0.30", "3.49% + $0.49", "PayPal's fixed fee is $0.19 higher, which dominates on low tickets."],
+          ["International cards / cross-border", "+1.5%", "1.5% cross-border", "Stack on top of the base rate."],
+          ["Currency conversion", "+1.0%", "up to 4.0%", "Sell in USD wherever possible."],
+          ["Dispute / chargeback fee", "$15.00", "$15.00 (or order value)", "One dispute can wipe out several orders of margin."],
+          ["Instant / instant-transfer payout", "1.5% (instant)", "1.75% (instant)", "Standard payouts are free; instant is a cash-flow trade."]
+        ]
+      }
+    }
+  },
+  "banned_claims": [
+    "guaranteed approval",
+    "risk-free profit",
+    "zero fees",
+    "we recommend this platform",
+    "official partner"
+  ]
+}
