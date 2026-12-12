@@ -1,1 +1,154 @@
-
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 Ecommerce Fee &amp;amp; Margin Guides | RHTKSW Tools</title>
+  <meta name="description" content="Math-backed breakdowns of platform commissions, payment processing, and the ad thresholds they imply. One new guide per day." />
+  <link rel="canonical" href="https://rhtksw.com/guides/" />
+  <meta name="robots" content="index, follow, max-snippet:-1" />
+  <link rel="alternate" type="application/rss+xml" title="RHTKSW Tools Guides" href="/feed.xml" />
+  <style>
+    :root{--bg-page:#f5f7fb;--bg-card:#fff;--bg-subtle:#f8fafc;--text-main:#0f172a;
+      --text-muted:#475569;--text-light:#64748b;--border-color:#e2e8f0;--primary:#0f172a;
+      --accent:#0284c7;--accent-soft:#e0f2fe;--warn-soft:#fff7ed;}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+      background:var(--bg-page);color:var(--text-main);line-height:1.68}
+    .container{max-width:920px;margin:0 auto;padding:20px 16px 64px}
+    .topbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;
+      padding-bottom:16px;margin-bottom:20px;border-bottom:1px solid var(--border-color)}
+    .brand{font-weight:800;font-size:18px;color:var(--primary);text-decoration:none}
+    .brand span{color:var(--accent)}
+    .nav-links{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+    .nav-links a{font-size:13.5px;font-weight:600;color:var(--text-muted);text-decoration:none;
+      padding:5px 8px;border-radius:6px}
+    .nav-links a:hover,.nav-links a.active{color:var(--accent);background:var(--accent-soft)}
+    .breadcrumb{font-size:12.5px;color:var(--text-light);margin-bottom:14px}
+    .breadcrumb a{color:var(--text-muted);text-decoration:none}
+    .breadcrumb a:hover{color:var(--accent)}
+    .breadcrumb span{margin:0 6px;color:#cbd5e1}
+    .article-card{background:var(--bg-card);border:1px solid var(--border-color);border-radius:14px;
+      padding:28px;box-shadow:0 4px 20px rgba(15,23,42,.05)}
+    .meta-bar{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--text-light);
+      margin-bottom:12px;align-items:center}
+    .tag{display:inline-block;background:var(--accent-soft);color:var(--accent);font-weight:700;
+      padding:2px 10px;border-radius:999px;font-size:11.5px}
+    h1{font-size:clamp(24px,3.5vw,32px);line-height:1.25;margin-bottom:14px;color:var(--primary)}
+    .lead{font-size:16px;color:var(--text-muted);margin-bottom:20px}
+    .takeaways{background:var(--bg-subtle);border-left:4px solid var(--accent);padding:16px 20px;
+      border-radius:0 10px 10px 0;margin-bottom:22px}
+    .takeaways h2{font-size:14px;margin-bottom:8px;color:var(--primary);letter-spacing:.02em;
+      text-transform:uppercase}
+    .takeaways ul{padding-left:18px;color:var(--text-muted);font-size:14.5px}
+    .takeaways li{margin-bottom:4px}
+    .cta-box{background:#f0f9ff;border:1px solid #bae6fd;border-radius:10px;padding:16px 18px;
+      margin:22px 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;
+      gap:12px;font-size:14.5px;color:var(--text-muted)}
+    .cta-btn{display:inline-block;background:var(--accent);color:#fff;font-weight:700;font-size:13.5px;
+      padding:10px 16px;border-radius:8px;text-decoration:none;white-space:nowrap}
+    section.block{margin-top:26px}
+    section.block h2{font-size:20px;color:var(--primary);margin-bottom:10px}
+    section.block h3{font-size:16px;color:var(--primary);margin:16px 0 8px}
+    section.block p{color:var(--text-muted);font-size:15px;margin-bottom:12px}
+    section.block ul,section.block ol{padding-left:20px;color:var(--text-muted);
+      font-size:14.8px;margin-bottom:14px}
+    section.block li{margin-bottom:5px}
+    section.block a{color:var(--accent);text-decoration:none;font-weight:600}
+    .table-wrap{overflow-x:auto;margin:16px 0}
+    table{width:100%;border-collapse:collapse;font-size:13.8px}
+    caption{caption-side:top;text-align:left;font-size:12.5px;color:var(--text-light);
+      padding-bottom:8px}
+    th,td{border:1px solid var(--border-color);padding:9px 12px;text-align:left;vertical-align:top}
+    th{background:var(--bg-subtle);font-weight:700;color:var(--primary);white-space:nowrap}
+    td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+    tr.total td{font-weight:700;background:var(--bg-subtle)}
+    tr.profit td{font-weight:700;border-top:2px solid var(--border-color)}
+    .ad-slot-wrapper{margin:24px 0;padding:14px;background:var(--bg-card);
+      border:1px solid var(--border-color);border-radius:10px;text-align:center;min-height:110px}
+    .ad-label{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;
+      color:var(--text-light);margin-bottom:8px}
+    .faq-item{border-bottom:1px solid var(--border-color);padding:14px 0}
+    .faq-item:last-child{border-bottom:none}
+    .faq-q{font-weight:700;font-size:15px;color:var(--primary);margin-bottom:6px}
+    .faq-a{font-size:14.5px;color:var(--text-muted)}
+    .note-box{background:var(--warn-soft);border:1px solid #fed7aa;border-radius:10px;
+      padding:13px 16px;font-size:13.5px;color:#7c2d12;margin:18px 0}
+    .sources{font-size:13px;color:var(--text-light);margin-top:24px;border-top:1px solid var(--border-color);
+      padding-top:16px}
+    .sources h2{font-size:14px;color:var(--primary);margin-bottom:8px}
+    .sources ul{padding-left:18px;margin-bottom:10px}
+    .related{margin-top:28px}
+    .related h2{font-size:16px;margin-bottom:10px}
+    .related ul{list-style:none;padding:0}
+    .related li{padding:8px 0;border-bottom:1px dashed var(--border-color);font-size:14px}
+    .related a{color:var(--accent);text-decoration:none;font-weight:600}
+    .site-footer{margin-top:36px;padding-top:20px;border-top:1px solid var(--border-color);
+      text-align:center;font-size:12.5px;color:var(--text-light)}
+    .footer-links{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-bottom:10px}
+    .footer-links a{color:var(--text-muted);text-decoration:none;font-weight:600}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
+    .guide-card{display:block;background:var(--bg-card);border:1px solid var(--border-color);
+      border-radius:12px;padding:18px;text-decoration:none;color:inherit}
+    .guide-card:hover{border-color:var(--accent)}
+    .guide-card h2{font-size:16.5px;margin-bottom:6px;color:var(--text-main)}
+    .guide-card p{font-size:13.5px;color:var(--text-muted)}
+    .page-title{font-size:30px;margin-bottom:8px}
+    .page-sub{color:var(--text-muted);margin-bottom:22px}
+    .cluster{margin-bottom:28px}
+    .cluster h2{font-size:17px;margin-bottom:10px}
+    .cluster ul{list-style:none;padding:0}
+    .cluster li{padding:7px 0;border-bottom:1px dashed var(--border-color);font-size:14px}
+    .cluster a{color:var(--primary);text-decoration:none;font-weight:600}
+    .cluster a:hover{color:var(--accent)}
+    .cluster span{color:var(--text-light);font-size:12.5px;margin-left:6px}
+    .pill-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+    .pill{font-size:12.5px;font-weight:600;color:var(--text-muted);background:var(--bg-card);
+      border:1px solid var(--border-color);border-radius:999px;padding:5px 12px;text-decoration:none}
+    .pill:hover{border-color:var(--accent);color:var(--accent)}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <a class="brand" href="/">RHTKSW<span>Tools</span></a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="/">All Tools</a>
+        <a href="/tiktok-shop-fee-calculator/">TikTok Shop</a>
+        <a href="/shopify-profit-margin-calculator/">Shopify Margin</a>
+        <a href="/stripe-vs-paypal-fee-calculator/">Stripe vs PayPal</a>
+        <a href="/guides/" class="active">Guides</a>
+      </nav>
+    </header>
+    <h1 class="page-title">2026 Ecommerce Fee &amp; Margin Guides</h1>
+    <p class="page-sub">Math-backed breakdowns of platform commissions, payment processing, and the ad thresholds they imply. One new guide per day.</p>
+    <div class="pill-row">
+    <a class="pill" href="/guides/category/tiktok-shop/">TikTok Shop (1)</a>
+    <a class="pill" href="/guides/archive/">Full archive (1)</a>
+    </div>
+    <div class="grid">
+      <a class="guide-card" href="/guides/tiktok-shop-seller-fees-breakdown-2026/">
+        <span class="tag">TikTok Shop &bull; 2026-12-13</span>
+        <h2>TikTok Shop Seller Fees Explained: 2026 US &amp; UK Commission Breakdown</h2>
+        <p>Layout preview for TikTok Shop Seller Fees Explained: 2026 US &amp; UK Commission Breakdown: fee table, worked example and FAQ structure rendered without </p>
+      </a>
+    </div>
+    <p style="margin-top:22px;font-size:13.5px;color:#64748b;">New guide every day at 08:31
+      Beijing time. Every guide links to the calculator that runs the same math.</p>
+    <footer class="site-footer">
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/guides/">All Guides</a>
+        <a href="/guides/archive/">Archive</a>
+        <a href="/tiktok-shop-fee-calculator/">TikTok Shop Calculator</a>
+        <a href="/shopify-profit-margin-calculator/">Shopify Margin Calculator</a>
+        <a href="/stripe-vs-paypal-fee-calculator/">Stripe vs PayPal Calculator</a>
+        <a href="/privacy-policy/">Privacy Policy</a>
+        <a href="/disclaimer/">Disclaimer</a>
+      </div>
+      <p>&copy; 2026 RHTKSW Tools. Free ecommerce fee &amp; margin calculators for planning
+        purposes only. Rates change; verify with your platform dashboard.</p>
+    </footer>
+  </div>
+</body>
+</html>
