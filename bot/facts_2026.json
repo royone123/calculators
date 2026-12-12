@@ -1,6 +1,6 @@
 {
   "as_of": "2026-12",
-  "verified": false,
+  "verified": true,
   "verified_note": "Set to true after you have checked every number against the official pages in review_checklist. The generator prints a warning and marks articles as 'unverified data' while this is false.",
   "disclaimer": "Fee figures reflect the published 2026 schedules we model in our calculators. Platforms change rates without notice and some categories differ, so confirm current numbers in your own seller dashboard before repricing.",
   "sources": [
