@@ -15,7 +15,7 @@ on:
       mock:
         description: "Layout preview only: no API call, no commit"
         type: boolean
-        default: false
+        default: true
       force:
         description: "Rewrite the guide if it already exists"
         type: boolean
