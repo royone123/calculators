@@ -1,0 +1,12 @@
+# local run scratch
+bot/.run.lock
+__pycache__/
+*.py[cod]
+*.log
+.DS_Store
+Thumbs.db
+
+# never commit credentials
+.env
+config.json
+config.local.json
