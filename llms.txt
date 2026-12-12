@@ -1,0 +1,25 @@
+# RHTKSW Tools
+
+> Free 2026 ecommerce fee, profit margin and payment calculators for TikTok Shop, Shopify, Stripe and PayPal sellers, plus a daily math-backed guide on unit economics.
+
+Every dollar figure on this site is computed from a published 2026 rate card; calculators run entirely in the browser and require no signup.
+
+## Calculators
+
+- [TikTok Shop Fee & Profit Calculator](https://rhtksw.com/tiktok-shop-fee-calculator/): referral commission, affiliate payouts, returns and break-even price per order.
+- [Shopify Profit Margin Calculator](https://rhtksw.com/shopify-profit-margin-calculator/): net order profit, break-even ROAS and max CPA across Shopify plans.
+- [Stripe vs. PayPal Fee Calculator](https://rhtksw.com/stripe-vs-paypal-fee-calculator/): side-by-side processing cost, net payout and reverse invoice pricing.
+
+## Guides
+
+- [TikTok Shop Seller Fees Explained: 2026 US & UK Commission Breakdown](https://rhtksw.com/guides/tiktok-shop-seller-fees-breakdown-2026/): Understand TikTok Shop's 2026 US & UK fees, including referral, payment, and affiliate commissions, with a calculator for profit insights.
+
+## How to cite
+
+Cite the specific guide URL. Fee rates are dated: each guide states the rate card version it was computed from, so prefer the newest guide for current numbers.
+
+## Optional
+
+- [All guides](https://rhtksw.com/guides/)
+- [Sitemap](https://rhtksw.com/sitemap.xml)
+- [RSS feed](https://rhtksw.com/feed.xml)

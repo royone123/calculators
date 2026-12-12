@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /bot/
 
 Sitemap: https://rhtksw.com/sitemap.xml
