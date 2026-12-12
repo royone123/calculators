@@ -1,1 +1,97 @@
+name: Daily guide
 
+on:
+  schedule:
+    # 00:31 UTC = 08:31 Beijing time. GitHub may start the job a few minutes late.
+    - cron: "31 0 * * *"
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Publication date YYYY-MM-DD (leave empty for today in Beijing)"
+        required: false
+      slug:
+        description: "Force one topic slug from bot/topics.csv"
+        required: false
+      mock:
+        description: "Layout preview only: no API call, no commit"
+        type: boolean
+        default: false
+      force:
+        description: "Rewrite the guide if it already exists"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-guide
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Check out the site repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Verify the API key secret exists
+        if: ${{ inputs.mock != true }}
+        env:
+          ZHIPU_API_KEY: ${{ secrets.ZHIPU_API_KEY }}
+        run: |
+          if [ -z "${ZHIPU_API_KEY}" ]; then
+            echo "::error::Repository secret ZHIPU_API_KEY is missing. Add it under Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+
+      - name: Generate today's guide
+        env:
+          ZHIPU_API_KEY: ${{ secrets.ZHIPU_API_KEY }}
+          GLM_MODEL: ${{ vars.GLM_MODEL || 'glm-4-flash' }}
+          GLM_FALLBACK_MODELS: ${{ vars.GLM_FALLBACK_MODELS || '' }}
+          SITE_BASE_URL: ${{ vars.SITE_BASE_URL || 'https://rhtksw.com' }}
+          INDEXNOW_KEY: ${{ vars.INDEXNOW_KEY || '' }}
+          GIT_USER_NAME: rhtksw-bot
+          GIT_USER_EMAIL: bot@rhtksw.com
+          INPUT_DATE: ${{ inputs.date }}
+          INPUT_SLUG: ${{ inputs.slug }}
+          INPUT_MOCK: ${{ inputs.mock }}
+          INPUT_FORCE: ${{ inputs.force }}
+        run: |
+          set -euo pipefail
+          ARGS=()
+          if [ -n "${INPUT_DATE:-}" ]; then ARGS+=("--date" "${INPUT_DATE}"); fi
+          if [ -n "${INPUT_SLUG:-}" ]; then ARGS+=("--slug" "${INPUT_SLUG}"); fi
+          if [ "${INPUT_MOCK:-false}" = "true" ]; then ARGS+=("--mock"); fi
+          if [ "${INPUT_FORCE:-false}" = "true" ]; then ARGS+=("--force"); fi
+          python bot/generate_daily_post.py "${ARGS[@]}"
+
+      - name: Upload the preview page
+        if: ${{ inputs.mock == true }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: guide-preview
+          path: |
+            guides/
+            sitemap.xml
+            llms.txt
+          retention-days: 7
+
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo "### Daily guide run"
+            echo ""
+            echo "- commit: \`$(git rev-parse --short HEAD)\`"
+            echo "- last commit message: $(git log -1 --pretty=%s)"
+            echo ""
+            echo "Published guides: $(find guides -maxdepth 1 -mindepth 1 -type d 2>/dev/null | wc -l)"
+          } >> "$GITHUB_STEP_SUMMARY"
