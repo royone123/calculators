@@ -1,0 +1,29 @@
+name: Sync Navigation Bar
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  run-sync-nav:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run sync_nav.py
+        run: python3 sync_nav.py
+
+      - name: Commit and push updated pages
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --staged --quiet; then
+            git commit -m "Sync navigation bar via sync_nav.py"
+            git push
+          else
+            echo "No changes to commit."
+          fi
