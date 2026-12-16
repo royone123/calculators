@@ -120,6 +120,80 @@ input[type="number"]:focus, select:focus { border-color: var(--accent); }
 .toggle-row { display: flex; align-items: center; justify-content: space-between; background: var(--bg-subtle); padding: 10px 12px; border-radius: var(--radius-sm); border: 1px solid var(--border-color); }
 
 /* 将 sample-guide-page.html 中导航栏相关的 CSS 粘贴到这里 */
+    .guide-section {
+  margin-top: 24px;
+  padding: 24px;
+  background: var(--bg-card, #ffffff);
+  border: 1px solid var(--border-color, #e2e8f0);
+  border-radius: 14px;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+}
+
+.guide-section h2 {
+  font-size: 20px;
+  line-height: 1.35;
+  color: var(--primary, #0f172a);
+  margin-bottom: 10px;
+}
+
+.guide-section h3 {
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--primary, #0f172a);
+  margin-top: 18px;
+  margin-bottom: 8px;
+}
+
+.guide-section p {
+  font-size: 14.5px;
+  line-height: 1.68;
+  color: var(--text-muted, #475569);
+  margin-bottom: 12px;
+}
+
+.guide-section ul {
+  padding-left: 20px;
+  margin: 8px 0 14px;
+  color: var(--text-muted, #475569);
+  font-size: 14.5px;
+}
+
+.guide-section li {
+  margin-bottom: 6px;
+}
+
+.guide-section table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0 16px;
+  font-size: 13.5px;
+  display: block;
+  overflow-x: auto;
+}
+
+.guide-section th,
+.guide-section td {
+  border: 1px solid var(--border-color, #e2e8f0);
+  padding: 10px 12px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.guide-section th {
+  background: var(--bg-subtle, #f8fafc);
+  color: var(--primary, #0f172a);
+  font-weight: 700;
+}
+
+.guide-section a {
+  color: var(--accent, #0284c7);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.guide-section a:hover {
+  text-decoration: underline;
+}
 </style>
   <script type="application/ld+json">
   {
