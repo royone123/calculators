@@ -376,40 +376,68 @@ input[type="number"]:focus, select:focus { border-color: var(--accent); }
     </div>
 
 
-    <section class="card content-section">
-      <div>
-        <h2>Understanding Break-Even ROAS &amp; True Shopify Net Margin</h2>
-        <p>Many media buyers scale campaigns based on gross revenue ROAS without subtracting payment processing fees, international card surcharges, or third-party gateway fees. Knowing your exact Break-Even ROAS tells you the minimum ad efficiency required before an order loses money.</p>
-        <h3>Core Formulas</h3>
-        <div class="example-box">
-          <strong>Profit Before Ads</strong> = AOV &minus; COGS &minus; Shipping &minus; Processing Fees<br />
-          <strong>Break-Even ROAS</strong> = AOV &divide; Profit Before Ads<br />
-          <strong>Net Order Profit</strong> = Profit Before Ads &minus; Ad Spend (CPA)
-        </div>
-        <h3>Worked Example ($65.00 Order on Shopify Basic)</h3>
-        <p>On a <strong>$65.00</strong> order using Shopify Payments on the Basic plan (2.9% + $0.30 = $2.19), subtracting $16.00 COGS and $6.50 shipping leaves <strong>$40.31</strong> before ads. Your Break-Even ROAS is <strong>1.61x</strong> ($65.00 &divide; $40.31). At a 2.80x ROAS ($23.21 CPA), your net profit per order is <strong>$17.10</strong> (26.3% net margin).</p>
-      </div>
+<section class="guide-section" aria-label="2026 Shopify Plan Fee Comparison and Pitfalls">
+  <h2>2026 Shopify Plan Fee Comparison &amp; Break-Even Impact</h2>
+  <p>
+    Choosing the right Shopify plan affects both your monthly fixed overhead and your per-order credit card
+    processing rate. Below is how a <strong>$65.00 order</strong> ($16.00 COGS, $6.50 shipping, $23.21 ad CPA)
+    performs across 2026 US Shopify plans when using Shopify Payments versus a third-party payment gateway:
+  </p>
 
-      <div>
-        <h2>Frequently Asked Questions</h2>
-        <div class="faq-item">
-          <div class="faq-q">What are Shopify online credit card rates in 2026?</div>
-          <div class="faq-a">Using Shopify Payments in the US, standard online card rates are 2.9% + $0.30 on Basic, 2.7% + $0.30 on Grow, 2.5% + $0.30 on Advanced, and 2.25% + $0.30 on Plus.</div>
-        </div>
-        <div class="faq-item">
-          <div class="faq-q">How do you calculate Break-Even ROAS for Shopify?</div>
-          <div class="faq-a">Divide your Average Order Value (AOV) by your pre-ad profit per order (AOV minus COGS, shipping, and transaction fees).</div>
-        </div>
-        <div class="faq-item">
-          <div class="faq-q">Does Shopify charge extra if I do not use Shopify Payments?</div>
-          <div class="faq-a">Yes. Third-party gateways incur an extra Shopify transaction fee of 2.0% (Basic), 1.0% (Grow), 0.6% (Advanced), or 0.2% (Plus).</div>
-        </div>
-        <div class="faq-item">
-          <div class="faq-q">What is a good profit margin for a Shopify store after ads?</div>
-          <div class="faq-a">Many profitable ecommerce stores aim for 15% to 25% net contribution margin per order after all variable costs and ad spend.</div>
-        </div>
-      </div>
-    </section>
+  <table>
+    <thead>
+      <tr>
+        <th>2026 Shopify Plan</th>
+        <th>Shopify Payments Rate</th>
+        <th>3rd-Party Gateway Surcharge</th>
+        <th>Total Fee on $65 Order (SP / 3rd-Party)</th>
+        <th>Break-Even ROAS (SP)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Basic ($39/mo)</strong></td>
+        <td>2.9% + $0.30</td>
+        <td>+2.0% extra</td>
+        <td>$2.19 / $3.49</td>
+        <td>1.61x</td>
+      </tr>
+      <tr>
+        <td><strong>Grow ($105/mo)</strong></td>
+        <td>2.7% + $0.30</td>
+        <td>+1.0% extra</td>
+        <td>$2.06 / $2.71</td>
+        <td>1.61x</td>
+      </tr>
+      <tr>
+        <td><strong>Advanced ($399/mo)</strong></td>
+        <td>2.5% + $0.30</td>
+        <td>+0.6% extra</td>
+        <td>$1.93 / $2.32</td>
+        <td>1.60x</td>
+      </tr>
+      <tr>
+        <td><strong>Plus ($2,300/mo)</strong></td>
+        <td>2.25% + $0.30</td>
+        <td>+0.2% extra</td>
+        <td>$1.76 / $1.89</td>
+        <td>1.60x</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Common Shopify Margin Pitfalls to Watch</h3>
+  <ul>
+    <li><strong>Overlooking the 3rd-party gateway surcharge:</strong> Using PayPal Express or an external processor outside Shopify Payments adds 0.2% to 2.0% on top of your processor's own fee.</li>
+    <li><strong>Forgetting the +1% international card fee:</strong> Cross-border orders paid with non-US cards incur an extra 1% surcharge (plus currency conversion spreads if applicable).</li>
+    <li><strong>Scaling ads using gross ROAS instead of Break-Even ROAS:</strong> A 2.0x ROAS looks profitable on paper, but if your Break-Even ROAS is 2.15x due to low product margin, every scale-up loses cash.</li>
+  </ul>
+
+  <p>
+    Review how we verify official rate schedules on our <a href="/about/">About &amp; Methodology</a> page,
+    or compare platform economics in <a href="/guides/">2026 Ecommerce Guides</a>.
+  </p>
+</section>
 
     <div class="related-tools">
       <a class="tool-card-link" href="/tiktok-shop-fee-calculator/">
