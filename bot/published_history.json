@@ -43,5 +43,14 @@
     "date": "2026-12-16",
     "tool_slug": "/shopify-profit-margin-calculator/",
     "market": "US"
+  },
+  {
+    "slug": "shopify-payments-vs-third-party-gateway-fees",
+    "title": "Shopify Payments vs. Third-Party Gateways: When Should You Upgrade to Shopify Grow?",
+    "category": "Shopify",
+    "summary": "Learn when to switch from Shopify Payments to Shopify Grow to optimize transaction fees and margins.",
+    "date": "2026-12-17",
+    "tool_slug": "/shopify-profit-margin-calculator/",
+    "market": "US"
   }
 ]

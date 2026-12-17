@@ -12,6 +12,7 @@ Every dollar figure on this site is computed from a published 2026 rate card; ca
 
 ## Guides
 
+- [Shopify Payments vs. Third-Party Gateways: When Should You Upgrade to Shopify Grow?](https://rhtksw.com/guides/shopify-payments-vs-third-party-gateway-fees/): Learn when to switch from Shopify Payments to Shopify Grow to optimize transaction fees and margins.
 - [How to Calculate Break-Even ROAS for Facebook & TikTok Ads on Shopify (2026)](https://rhtksw.com/guides/calculate-break-even-roas-shopify-ads-2026/): Learn how to calculate break-even ROAS for Facebook & TikTok ads on Shopify in 2026 with our data-driven guide and calculator.
 - [TikTok Shop vs. Shopify Fees in 2026: Which Channel Leaves More Net Profit?](https://rhtksw.com/guides/tiktok-shop-vs-shopify-profit-margin-comparison/): Compare TikTok Shop and Shopify fees in 2026 to see which platform leaves you with more net profit.
 - [TikTok Shop Refund & Return Costs: How Returns Quietly Erode Net Profit](https://rhtksw.com/guides/tiktok-shop-return-refund-fee-impact-margin/): Learn how TikTok Shop return fees can silently cut into your net profit, and how to manage them effectively.
