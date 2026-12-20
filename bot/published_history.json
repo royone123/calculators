@@ -70,5 +70,14 @@
     "date": "2026-12-19",
     "tool_slug": "/shopify-profit-margin-calculator/",
     "market": "Global"
+  },
+  {
+    "slug": "stripe-vs-paypal-fees-50-500-5000-invoices",
+    "title": "Stripe vs. PayPal Fees for $50 $500 and $5000 Invoices: 2026 Side-by-Side Math",
+    "category": "Payments",
+    "summary": "Compare Stripe and PayPal fees for $50, $500, and $5000 invoices in 2026 with real numbers.",
+    "date": "2026-12-20",
+    "tool_slug": "/stripe-vs-paypal-fee-calculator/",
+    "market": "US"
   }
 ]
