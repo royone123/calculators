@@ -12,6 +12,7 @@ Every dollar figure on this site is computed from a published 2026 rate card; ca
 
 ## Guides
 
+- [How to Calculate Gross Invoice Amounts to Cover Stripe & PayPal Processing Fees](https://rhtksw.com/guides/pass-credit-card-processing-fees-to-clients-formula/): Learn how to calculate the gross invoice amount to cover Stripe and PayPal processing fees with our precise formula.
 - [Stripe vs. PayPal Fees for $50 $500 and $5000 Invoices: 2026 Side-by-Side Math](https://rhtksw.com/guides/stripe-vs-paypal-fees-50-500-5000-invoices/): Compare Stripe and PayPal fees for $50, $500, and $5000 invoices in 2026 with real numbers.
 - [Hidden Shopify International Card & Currency Conversion Fees Explained (2026)](https://rhtksw.com/guides/shopify-international-card-currency-fees-guide/): Discover the true cost of Shopify's international card and currency conversion fees in 2026, and learn how to calculate your margins accurately.
 - [Shopify Basic vs. Grow vs. Advanced: Exact Monthly Revenue Break-Even Math](https://rhtksw.com/guides/shopify-basic-vs-grow-vs-advanced-fee-breakeven/): Compare Shopify Basic, Grow, and Advanced plans' break-even points with exact monthly revenue calculations.

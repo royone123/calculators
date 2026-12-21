@@ -79,5 +79,14 @@
     "date": "2026-12-20",
     "tool_slug": "/stripe-vs-paypal-fee-calculator/",
     "market": "US"
+  },
+  {
+    "slug": "pass-credit-card-processing-fees-to-clients-formula",
+    "title": "How to Calculate Gross Invoice Amounts to Cover Stripe & PayPal Processing Fees",
+    "category": "Payments",
+    "summary": "Learn how to calculate the gross invoice amount to cover Stripe and PayPal processing fees with our precise formula.",
+    "date": "2026-12-21",
+    "tool_slug": "/stripe-vs-paypal-fee-calculator/",
+    "market": "US"
   }
 ]

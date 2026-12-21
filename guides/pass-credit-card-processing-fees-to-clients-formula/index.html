@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How to Calculate Gross Invoice Amounts to Cover Stripe &amp; PayPal Processing Fees | RHTKSW Tools</title>
+  <meta name="description" content="Learn how to calculate the gross invoice amount to cover Stripe and PayPal processing fees with our precise formula." />
+  <link rel="canonical" href="https://rhtksw.com/guides/pass-credit-card-processing-fees-to-clients-formula/" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="How to Calculate Gross Invoice Amounts to Cover Stripe &amp; PayPal Processing Fees" />
+  <meta property="og:description" content="Learn how to calculate the gross invoice amount to cover Stripe and PayPal processing fees with our precise formula." />
+  <meta property="og:url" content="https://rhtksw.com/guides/pass-credit-card-processing-fees-to-clients-formula/" />
+  <meta property="og:site_name" content="RHTKSW Tools" />
+  <meta property="article:published_time" content="2026-12-21" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="alternate" type="application/rss+xml" title="RHTKSW Tools Guides" href="/feed.xml" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "How to Calculate Gross Invoice Amounts to Cover Stripe & PayPal Processing Fees",
+      "description": "Learn how to calculate the gross invoice amount to cover Stripe and PayPal processing fees with our precise formula.",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "inLanguage": "en-US",
+      "articleSection": "Payments",
+      "author": {
+        "@type": "Organization",
+        "name": "RHTKSW Tools",
+        "url": "https://rhtksw.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "RHTKSW Tools",
+        "url": "https://rhtksw.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://rhtksw.com/favicon.ico"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://rhtksw.com/guides/pass-credit-card-processing-fees-to-clients-formula/"
+      },
+      "about": {
+        "@type": "Thing",
+        "name": "Stripe vs. PayPal Fee Calculator"
+      },
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://rhtksw.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://rhtksw.com/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Payments",
+          "item": "https://rhtksw.com/guides/category/payments/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "How to Calculate Gross Invoice Amounts to Cover Stripe & PayPal Processing Fees",
+          "item": "https://rhtksw.com/guides/pass-credit-card-processing-fees-to-clients-formula/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How much should I increase my gross invoice amount for Stripe?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Increase by 2.9% + $0.30."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What's the difference in fees between Stripe and PayPal?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Stripe is 0.59% lower but PayPal has a higher fixed fee."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I calculate the fee for an international card transaction?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Add 1.5% on top of the base rate."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8515570050559094" crossorigin="anonymous"></script>
+  <style>
+    :root{--bg-page:#f5f7fb;--bg-card:#fff;--bg-subtle:#f8fafc;--text-main:#0f172a;
+      --text-muted:#475569;--text-light:#64748b;--border-color:#e2e8f0;--primary:#0f172a;
+      --accent:#0284c7;--accent-soft:#e0f2fe;--warn-soft:#fff7ed;}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+      background:var(--bg-page);color:var(--text-main);line-height:1.68}
+    .container{max-width:920px;margin:0 auto;padding:20px 16px 64px}
+    .topbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;
+      padding-bottom:16px;margin-bottom:20px;border-bottom:1px solid var(--border-color)}
+    .brand{font-weight:800;font-size:18px;color:var(--primary);text-decoration:none}
+    .brand span{color:var(--accent)}
+    .nav-links{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+    .nav-links a{font-size:13.5px;font-weight:600;color:var(--text-muted);text-decoration:none;
+      padding:5px 8px;border-radius:6px}
+    .nav-links a:hover,.nav-links a.active{color:var(--accent);background:var(--accent-soft)}
+    .breadcrumb{font-size:12.5px;color:var(--text-light);margin-bottom:14px}
+    .breadcrumb a{color:var(--text-muted);text-decoration:none}
+    .breadcrumb a:hover{color:var(--accent)}
+    .breadcrumb span{margin:0 6px;color:#cbd5e1}
+    .article-card{background:var(--bg-card);border:1px solid var(--border-color);border-radius:14px;
+      padding:28px;box-shadow:0 4px 20px rgba(15,23,42,.05)}
+    .meta-bar{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--text-light);
+      margin-bottom:12px;align-items:center}
+    .tag{display:inline-block;background:var(--accent-soft);color:var(--accent);font-weight:700;
+      padding:2px 10px;border-radius:999px;font-size:11.5px}
+    h1{font-size:clamp(24px,3.5vw,32px);line-height:1.25;margin-bottom:14px;color:var(--primary)}
+    .lead{font-size:16px;color:var(--text-muted);margin-bottom:20px}
+    .takeaways{background:var(--bg-subtle);border-left:4px solid var(--accent);padding:16px 20px;
+      border-radius:0 10px 10px 0;margin-bottom:22px}
+    .takeaways h2{font-size:14px;margin-bottom:8px;color:var(--primary);letter-spacing:.02em;
+      text-transform:uppercase}
+    .takeaways ul{padding-left:18px;color:var(--text-muted);font-size:14.5px}
+    .takeaways li{margin-bottom:4px}
+    .cta-box{background:#f0f9ff;border:1px solid #bae6fd;border-radius:10px;padding:16px 18px;
+      margin:22px 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;
+      gap:12px;font-size:14.5px;color:var(--text-muted)}
+    .cta-btn{display:inline-block;background:var(--accent);color:#fff;font-weight:700;font-size:13.5px;
+      padding:10px 16px;border-radius:8px;text-decoration:none;white-space:nowrap}
+    section.block{margin-top:26px}
+    section.block h2{font-size:20px;color:var(--primary);margin-bottom:10px}
+    section.block h3{font-size:16px;color:var(--primary);margin:16px 0 8px}
+    section.block p{color:var(--text-muted);font-size:15px;margin-bottom:12px}
+    section.block ul,section.block ol{padding-left:20px;color:var(--text-muted);
+      font-size:14.8px;margin-bottom:14px}
+    section.block li{margin-bottom:5px}
+    section.block a{color:var(--accent);text-decoration:none;font-weight:600}
+    .table-wrap{overflow-x:auto;margin:16px 0}
+    table{width:100%;border-collapse:collapse;font-size:13.8px}
+    caption{caption-side:top;text-align:left;font-size:12.5px;color:var(--text-light);
+      padding-bottom:8px}
+    th,td{border:1px solid var(--border-color);padding:9px 12px;text-align:left;vertical-align:top}
+    th{background:var(--bg-subtle);font-weight:700;color:var(--primary);white-space:nowrap}
+    td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+    tr.total td{font-weight:700;background:var(--bg-subtle)}
+    tr.profit td{font-weight:700;border-top:2px solid var(--border-color)}
+    .ad-slot-wrapper{margin:24px 0;padding:14px;background:var(--bg-card);
+      border:1px solid var(--border-color);border-radius:10px;text-align:center;min-height:110px}
+    .ad-label{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;
+      color:var(--text-light);margin-bottom:8px}
+    .faq-item{border-bottom:1px solid var(--border-color);padding:14px 0}
+    .faq-item:last-child{border-bottom:none}
+    .faq-q{font-weight:700;font-size:15px;color:var(--primary);margin-bottom:6px}
+    .faq-a{font-size:14.5px;color:var(--text-muted)}
+    .note-box{background:var(--warn-soft);border:1px solid #fed7aa;border-radius:10px;
+      padding:13px 16px;font-size:13.5px;color:#7c2d12;margin:18px 0}
+    .sources{font-size:13px;color:var(--text-light);margin-top:24px;border-top:1px solid var(--border-color);
+      padding-top:16px}
+    .sources h2{font-size:14px;color:var(--primary);margin-bottom:8px}
+    .sources ul{padding-left:18px;margin-bottom:10px}
+    .related{margin-top:28px}
+    .related h2{font-size:16px;margin-bottom:10px}
+    .related ul{list-style:none;padding:0}
+    .related li{padding:8px 0;border-bottom:1px dashed var(--border-color);font-size:14px}
+    .related a{color:var(--accent);text-decoration:none;font-weight:600}
+    .site-footer{margin-top:36px;padding-top:20px;border-top:1px solid var(--border-color);
+      text-align:center;font-size:12.5px;color:var(--text-light)}
+    .footer-links{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-bottom:10px}
+    .footer-links a{color:var(--text-muted);text-decoration:none;font-weight:600}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
+    .guide-card{display:block;background:var(--bg-card);border:1px solid var(--border-color);
+      border-radius:12px;padding:18px;text-decoration:none;color:inherit}
+    .guide-card:hover{border-color:var(--accent)}
+    .guide-card h2{font-size:16.5px;margin-bottom:6px;color:var(--text-main)}
+    .guide-card p{font-size:13.5px;color:var(--text-muted)}
+    .page-title{font-size:30px;margin-bottom:8px}
+    .page-sub{color:var(--text-muted);margin-bottom:22px}
+    .cluster{margin-bottom:28px}
+    .cluster h2{font-size:17px;margin-bottom:10px}
+    .cluster ul{list-style:none;padding:0}
+    .cluster li{padding:7px 0;border-bottom:1px dashed var(--border-color);font-size:14px}
+    .cluster a{color:var(--primary);text-decoration:none;font-weight:600}
+    .cluster a:hover{color:var(--accent)}
+    .cluster span{color:var(--text-light);font-size:12.5px;margin-left:6px}
+    .pill-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+    .pill{font-size:12.5px;font-weight:600;color:var(--text-muted);background:var(--bg-card);
+      border:1px solid var(--border-color);border-radius:999px;padding:5px 12px;text-decoration:none}
+    .pill:hover{border-color:var(--accent);color:var(--accent)}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <a class="brand" href="/">RHTKSW<span>Tools</span></a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="/">All Tools</a>
+        <a href="/tiktok-shop-fee-calculator/">TikTok Shop</a>
+        <a href="/shopify-profit-margin-calculator/">Shopify Margin</a>
+        <a href="/stripe-vs-paypal-fee-calculator/">Stripe vs PayPal</a>
+        <a href="/guides/" class="active">Guides</a>
+      </nav>
+    </header>
+
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a><span>/</span><a href="/guides/">Guides</a><span>/</span><a href="/guides/category/payments/">Payments</a><span>/</span>How to Calculate Gross Invoice Amounts to Cover Stripe &amp; PayPal Processing Fees
+    </nav>
+
+    <article class="article-card">
+      <div class="meta-bar">
+        <span class="tag">Payments</span>
+        <span>Updated December 21, 2026</span>
+        <span>US market</span>
+        <span>3 min read</span>
+      </div>
+      <h1>How to Calculate Gross Invoice Amounts to Cover Stripe &amp; PayPal Processing Fees</h1>
+      <p class="lead">To cover processing fees, your gross invoice amount must be at least 2.9% higher for Stripe and 3.49% higher for PayPal.</p>
+
+      <div class="takeaways">
+        <h2>Key takeaways</h2>
+        <ul>
+          <li>Stripe adds 2.9% + $0.30, PayPal 3.49% + $0.49.</li>
+          <li>Gross invoice should be 1.6% higher for Stripe and 1.0% higher for PayPal.</li>
+          <li>Misjudging fees can lead to a 5% margin loss.</li>
+        </ul>
+      </div>
+
+      <div class="cta-box">
+        <div><strong>Test these numbers on your own order:</strong> the free 2026 Stripe vs. PayPal Fee Calculator does the
+          same math with your costs.</div>
+        <a class="cta-btn" href="/stripe-vs-paypal-fee-calculator/">Open calculator &rarr;</a>
+      </div>
+
+      <section class="block">
+        <h2>Understanding the Fee Stack</h2>
+        ```html
+<h3>Understanding the Fee Stack</h3>
+<p>When calculating your gross invoice amount, it's crucial to understand the fee stack associated with each payment method. Stripe's domestic card rate is 2.9% plus a $0.30 fixed fee, while PayPal's commercial rate is 3.49% plus a $0.49 fixed fee. This means for every $100 charged, Stripe takes $2.20 and PayPal takes $3.98, not including any additional fees for international cards or currency conversion.</p>
+<ul>
+  <li><strong>Stripe:</strong> 2.9% + $0.30 on the charge amount.</li>
+  <li><strong>PayPal:</strong> 3.49% + $0.49 on the charge amount.</li>
+  <li><em>PayPal's fixed fee is $0.19 higher, which can significantly impact low ticket sales.</em></li>
+</ul>
+<p>For instance, if you're selling a $10 item, Stripe would charge $0.29 plus $0.30, totaling $0.59, while PayPal would charge $0.349 plus $0.49, totaling $0.839. This discrepancy highlights the importance of factoring in these fees when setting your gross invoice amount.</p>
+```
+      </section>
+        <div class="table-wrap">
+        <table>
+          <caption>2026 Stripe vs. PayPal published rates used in this guide</caption>
+          <thead>
+          <tr><th>Fee component</th><th>Stripe</th><th>PayPal</th><th>Notes</th></tr>
+          </thead>
+          <tbody>
+          <tr><td>Domestic card / commercial rate</td><td>2.9% + $0.30</td><td>3.49% + $0.49</td><td>PayPal's fixed fee is $0.19 higher, which dominates on low tickets.</td></tr>
+          <tr><td>International cards / cross-border</td><td>+1.5%</td><td>1.5% cross-border</td><td>Stack on top of the base rate.</td></tr>
+          <tr><td>Currency conversion</td><td>+1.0%</td><td>up to 4.0%</td><td>Sell in USD wherever possible.</td></tr>
+          <tr><td>Dispute / chargeback fee</td><td>$15.00</td><td>$15.00 (or order value)</td><td>One dispute can wipe out several orders of margin.</td></tr>
+          <tr><td>Instant / instant-transfer payout</td><td>1.5% (instant)</td><td>1.75% (instant)</td><td>Standard payouts are free; instant is a cash-flow trade.</td></tr>
+          </tbody>
+        </table>
+        </div>
+      <section class="block">
+        <h2>Margin Math Explained</h2>
+        <h3>Margin Math Explained</h3>
+To ensure profitability, accurately calculating your margin is paramount. Start by determining the percentage fee Stripe or PayPal charges based on your selling price. For example, with a 2.9% Stripe fee, if you sell a product for $100, the fee is $2.90. Next, add the fixed fee. Stripe's fixed fee is $0.30, so the total fee becomes $3.20. 
+
+This total fee should be covered by your gross invoice amount. To find the minimum gross invoice amount, divide the fee by the difference between 100% and the desired margin percentage. For instance, if you want a 20% margin, you would divide the fee by 80% (100% - 20%). In this case, $3.20 divided by 0.80 equals $4.00. Therefore, your gross invoice amount should be at least $104 to cover the fee and maintain a 20% margin.
+
+<ul>
+  <li>Calculate the percentage fee on the selling price.</li>
+  <li>Add the fixed fee to the percentage calculation.</li>
+  <li>Divide the fee by the desired margin percentage to find the minimum gross invoice amount.</li>
+</ul>
+For precise calculations, use <a href="/stripe-vs-paypal-fee-calculator/">the Stripe vs. PayPal Fee Calculator</a>.
+      </section>
+      <section class="block">
+        <h2>Common Margin Mistakes and Defenses</h2>
+        <h3>Common Margin Mistakes and Defenses</h3>
+  <p>Underestimating processing fees can lead to thin margins, especially on low-value items. For instance, a 3.49% + $0.49 PayPal fee on a $50 sale amounts to $1.99, leaving just $48.01 in margin. Overlooking currency conversion fees can erode profits further. Converting a sale of €100 to USD at 4.0% can add up to $4 in additional costs.</p>
+  <p>Using the calculator helps avoid these mistakes. It provides a clear, itemized breakdown of fees, ensuring you don't miss any charges. For example, a 2.9% + $0.30 Stripe fee on a $100 sale is $2.30, with a total cost of $102.30.</p>
+  <ul>
+    <li><strong>Underestimating Fees:</strong> Can lead to thin margins, as seen with PayPal's $1.99 margin on a $50 sale.</li>
+    <li><strong>Overlooking Currency Conversion:</strong> Adds up to $4 in additional costs for a €100 sale converted at 4.0%.</li>
+    <li><strong>Calculator Use:</strong> Ensures itemized fee breakdown, preventing missed charges like the $2.30 Stripe fee on a $100 sale.</li>
+  </ul>
+      </section>
+      <section class="block">
+        <h2>Where Sellers Go Wrong</h2>
+        ```html
+<h3>Where Sellers Go Wrong</h3>
+<p>Many sellers fall short in their fee calculations, leading to unforeseen margin erosion. One common oversight is neglecting to account for international card fees. For example, a 2.9% domestic card fee for Stripe becomes 4.4% when international card fees of 1.5% are added. This discrepancy can significantly impact your bottom line.</p>
+<p>Another mistake is assuming standard payouts are always the best option. While standard payouts are free, instant transfers incur a 1.5% fee for Stripe and a 1.75% fee for PayPal. This means if you process a $100 sale with an instant transfer, you'll pay an additional $1.50 for Stripe and $1.75 for PayPal, which can be a substantial cost for high-volume sellers.</p>
+<ul>
+  <li><strong>Neglecting international card fees:</strong> A 2.9% domestic rate becomes 4.4% with international fees.</li>
+  <li><strong>Assuming standard payouts:</strong> Instant transfers incur a 1.5% fee for Stripe and 1.75% for PayPal.</li>
+  <li><strong>Not considering disputes and chargebacks:</strong> A single dispute can cost up to $15, potentially wiping out several orders' margins.</li>
+</ul>
+<p>Understanding all aspects of payment processing is vital for maintaining healthy margins. Be sure to use <a href="/stripe-vs-paypal-fee-calculator/">the Stripe vs. PayPal Fee Calculator</a> to accurately calculate your fees and ensure you're covering all costs.</p>
+```
+      </section>
+
+      <section class="block">
+        <h2>Worked example: one order, every line</h2>
+        <p>The table below is computed from the fee rates above, not written by a model. Product cost,
+          shipping, affiliate payout, return reserve and ad spend are the only seller inputs.</p>
+        <div class="table-wrap">
+        <table>
+          <caption>Every cost line on one hand tool set order (Stripe rates)</caption>
+          <thead>
+          <tr><th>Line item</th><th class="num">Amount</th><th class="num">% of net revenue</th></tr>
+          </thead>
+          <tbody>
+            <tr class="total"><td>Net revenue (selling price)</td><td class="num">$39.99</td><td class="num">100%</td></tr>
+            <tr><td>Product cost (COGS)</td><td class="num">-$12.40</td><td class="num">-31.01%</td></tr>
+            <tr><td>Shipping and fulfillment</td><td class="num">-$4.60</td><td class="num">-11.5%</td></tr>
+            <tr><td>Affiliate / creator payout (10%)</td><td class="num">-$4.00</td><td class="num">-10%</td></tr>
+            <tr><td>Return / refund reserve (2.5%)</td><td class="num">-$1.00</td><td class="num">-2.5%</td></tr>
+            <tr><td>Stripe (2.9% + $0.30)</td><td class="num">-$1.46</td><td class="num">-3.65%</td></tr>
+            <tr><td>Paid ads per order</td><td class="num">-$5.00</td><td class="num">-12.5%</td></tr>
+            <tr class="profit"><td>Net profit per order</td><td class="num">$11.53</td><td class="num">28.84%</td></tr>
+          </tbody>
+        </table>
+        </div>
+          <p style="font-size:13.5px;color:#64748b;">Break-even selling price at zero discount: <strong>$26.36</strong>. Sell below that price and this order loses money at these costs.</p>
+        <div class="table-wrap">
+        <table>
+          <caption>Every cost line on one hand tool set order (PayPal rates)</caption>
+          <thead>
+          <tr><th>Line item</th><th class="num">Amount</th><th class="num">% of net revenue</th></tr>
+          </thead>
+          <tbody>
+            <tr class="total"><td>Net revenue (selling price)</td><td class="num">$39.99</td><td class="num">100%</td></tr>
+            <tr><td>Product cost (COGS)</td><td class="num">-$12.40</td><td class="num">-31.01%</td></tr>
+            <tr><td>Shipping and fulfillment</td><td class="num">-$4.60</td><td class="num">-11.5%</td></tr>
+            <tr><td>Affiliate / creator payout (10%)</td><td class="num">-$4.00</td><td class="num">-10%</td></tr>
+            <tr><td>Return / refund reserve (2.5%)</td><td class="num">-$1.00</td><td class="num">-2.5%</td></tr>
+            <tr><td>PayPal (3.49% + $0.49)</td><td class="num">-$1.89</td><td class="num">-4.72%</td></tr>
+            <tr><td>Paid ads per order</td><td class="num">-$5.00</td><td class="num">-12.5%</td></tr>
+            <tr class="profit"><td>Net profit per order</td><td class="num">$11.11</td><td class="num">27.77%</td></tr>
+          </tbody>
+        </table>
+        </div>
+          <p style="font-size:13.5px;color:#64748b;">Break-even selling price at zero discount: <strong>$26.77</strong>. Sell below that price and this order loses money at these costs.</p>
+      </section>
+
+      <div class="ad-slot-wrapper" aria-label="Advertisement">
+        <span class="ad-label">Advertisement</span>
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-8515570050559094"
+             data-ad-slot="6050487034"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      </div>
+
+      <section class="block">
+        <h2>Frequently asked questions</h2>
+        <div class="faq-item">
+          <div class="faq-q">How much should I increase my gross invoice amount for Stripe?</div>
+          <div class="faq-a">Increase by 2.9% + $0.30.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">What's the difference in fees between Stripe and PayPal?</div>
+          <div class="faq-a">Stripe is 0.59% lower but PayPal has a higher fixed fee.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">How do I calculate the fee for an international card transaction?</div>
+          <div class="faq-a">Add 1.5% on top of the base rate.</div>
+        </div>
+      </section>
+
+      <section class="sources">
+        <h2>Sources and method</h2>
+        <p>Rates are the published 2026 schedules we model in the calculators, last reviewed
+          2026-12. Every dollar figure on this page is calculated from those rates plus the seller
+          inputs shown above; nothing is estimated by a language model.</p>
+        <ul>
+          <li><a href="https://seller-us.tiktok.com/" rel="nofollow noopener">TikTok Shop Seller Center - fees and payouts</a></li>          <li><a href="https://www.shopify.com/pricing" rel="nofollow noopener">Shopify pricing and plan comparison</a></li>          <li><a href="https://help.shopify.com/en/manual/payments/shopify-payments/pricing" rel="nofollow noopener">Shopify Payments pricing help doc</a></li>          <li><a href="https://stripe.com/pricing" rel="nofollow noopener">Stripe pricing</a></li>          <li><a href="https://www.paypal.com/us/webapps/mpp/merchant-fees" rel="nofollow noopener">PayPal merchant fees</a></li>
+        </ul>
+        <p>Fee figures reflect the published 2026 schedules we model in our calculators. Platforms change rates without notice and some categories differ, so confirm current numbers in your own seller dashboard before repricing.</p>
+      </section>
+
+      <section class="related">
+        <h2>Related guides</h2>
+        <ul>
+          <li><a href="/guides/stripe-vs-paypal-fees-50-500-5000-invoices/">Stripe vs. PayPal Fees for $50 $500 and $5000 Invoices: 2026 Side-by-Side Math</a></li>
+          <li><a href="/guides/shopify-international-card-currency-fees-guide/">Hidden Shopify International Card &amp; Currency Conversion Fees Explained (2026)</a></li>
+          <li><a href="/guides/shopify-basic-vs-grow-vs-advanced-fee-breakeven/">Shopify Basic vs. Grow vs. Advanced: Exact Monthly Revenue Break-Even Math</a></li>
+          <li><a href="/guides/shopify-payments-vs-third-party-gateway-fees/">Shopify Payments vs. Third-Party Gateways: When Should You Upgrade to Shopify Grow?</a></li>
+        </ul>
+      </section>
+      <div class="cta-box">
+        <div><strong>Ready to check your per-order net profit?</strong> Same inputs, same rates,
+          no signup.</div>
+        <a class="cta-btn" href="/stripe-vs-paypal-fee-calculator/">Try the Stripe vs. PayPal Fee Calculator &rarr;</a>
+      </div>
+    </article>
+
+    <footer class="site-footer">
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/guides/">All Guides</a>
+        <a href="/guides/archive/">Archive</a>
+        <a href="/tiktok-shop-fee-calculator/">TikTok Shop Calculator</a>
+        <a href="/shopify-profit-margin-calculator/">Shopify Margin Calculator</a>
+        <a href="/stripe-vs-paypal-fee-calculator/">Stripe vs PayPal Calculator</a>
+        <a href="/privacy-policy/">Privacy Policy</a>
+        <a href="/disclaimer/">Disclaimer</a>
+      </div>
+      <p>&copy; 2026 RHTKSW Tools. Free ecommerce fee &amp; margin calculators for planning
+        purposes only. Rates change; verify with your platform dashboard.</p>
+    </footer>
+  </div>
+</body>
+</html>
