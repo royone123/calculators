@@ -88,5 +88,14 @@
     "date": "2026-12-21",
     "tool_slug": "/stripe-vs-paypal-fee-calculator/",
     "market": "US"
+  },
+  {
+    "slug": "stripe-vs-paypal-international-cross-border-fees",
+    "title": "Stripe vs. PayPal International & Currency Conversion Fees Compared (2026)",
+    "category": "Payments",
+    "summary": "Compare Stripe and PayPal fees for international transactions in 2026, and see how they affect your margins.",
+    "date": "2026-12-22",
+    "tool_slug": "/stripe-vs-paypal-fee-calculator/",
+    "market": "Global"
   }
 ]
