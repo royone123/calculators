@@ -106,5 +106,14 @@
     "date": "2026-12-23",
     "tool_slug": "/stripe-vs-paypal-fee-calculator/",
     "market": "US"
+  },
+  {
+    "slug": "tiktok-shop-seller-discount-commission-calculation",
+    "title": "Does TikTok Shop Charge Referral Fees Before or After Seller Discounts?",
+    "category": "TikTok Shop",
+    "summary": "Learn precisely when TikTok Shop applies referral fees to your sales, impacting your profit margins.",
+    "date": "2026-12-24",
+    "tool_slug": "/tiktok-shop-fee-calculator/",
+    "market": "US & UK"
   }
 ]

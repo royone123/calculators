@@ -12,6 +12,7 @@ Every dollar figure on this site is computed from a published 2026 rate card; ca
 
 ## Guides
 
+- [Does TikTok Shop Charge Referral Fees Before or After Seller Discounts?](https://rhtksw.com/guides/tiktok-shop-seller-discount-commission-calculation/): Learn precisely when TikTok Shop applies referral fees to your sales, impacting your profit margins.
 - [Why the $0.30 vs. $0.49 Fixed Fee Hurts Low-Ticket Ecommerce Orders](https://rhtksw.com/guides/micropayments-fixed-fee-impact-stripe-paypal/): Discover how PayPal's $0.49 fixed fee can erode your low-ticket order profits compared to Stripe's $0.30.
 - [Stripe vs. PayPal International & Currency Conversion Fees Compared (2026)](https://rhtksw.com/guides/stripe-vs-paypal-international-cross-border-fees/): Compare Stripe and PayPal fees for international transactions in 2026, and see how they affect your margins.
 - [How to Calculate Gross Invoice Amounts to Cover Stripe & PayPal Processing Fees](https://rhtksw.com/guides/pass-credit-card-processing-fees-to-clients-formula/): Learn how to calculate the gross invoice amount to cover Stripe and PayPal processing fees with our precise formula.
