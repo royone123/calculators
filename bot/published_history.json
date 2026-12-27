@@ -133,5 +133,14 @@
     "date": "2026-12-26",
     "tool_slug": "/shopify-profit-margin-calculator/",
     "market": "US"
+  },
+  {
+    "slug": "tiktok-shop-free-shipping-threshold-margin",
+    "title": "What a Free Shipping Threshold Really Costs TikTok Shop Sellers",
+    "category": "TikTok Shop",
+    "summary": "Discover the true cost of free shipping on TikTok Shop and how it impacts your margins.",
+    "date": "2026-12-27",
+    "tool_slug": "/tiktok-shop-fee-calculator/",
+    "market": "US"
   }
 ]
